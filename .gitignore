@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Runtime
+logs/
+*.log
+checkpoints/
+spark-warehouse/
+metastore_db/
+airflow.db
+airflow/logs/
+
+# Data
+data/raw/*
+!data/raw/.gitkeep
+data/exports/*
+!data/exports/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large deliverables
+*.mp4
