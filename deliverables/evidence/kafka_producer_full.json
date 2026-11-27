@@ -1,0 +1,16 @@
+{
+  "messages_sent": 19963,
+  "elapsed_sec": 16.539,
+  "planned_wait_total_sec": 0,
+  "planned_wait_min_sec": null,
+  "planned_wait_max_sec": null,
+  "measured_gap_min_sec": 0.0,
+  "measured_gap_max_sec": 0.096,
+  "measured_gap_mean_sec": 0.001,
+  "sink": "kafka",
+  "topic": "credit-card-transactions",
+  "csv": "data/raw/User0_credit_card_transactions.csv",
+  "min_interval": 0.0,
+  "max_interval": 0.0,
+  "kafka_send_errors": 0
+}

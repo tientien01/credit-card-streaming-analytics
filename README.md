@@ -6,6 +6,31 @@
 
 Dự án xây dựng hệ thống mô phỏng và xử lý giao dịch thẻ tín dụng theo thời gian thực. Dữ liệu giao dịch từ CSV được gửi qua Kafka với khoảng thời gian ngẫu nhiên từ 1–5 giây, xử lý bằng Spark Streaming, lưu trữ trên Hadoop HDFS, tổng hợp và trực quan hóa bằng Power BI. Airflow hỗ trợ lập lịch cập nhật dữ liệu hằng ngày.
 
+### Trạng thái prototype (27/11/2026)
+
+| Thành phần | Trạng thái | Minh chứng |
+|---|---|---|
+| Producer CSV → Kafka (1–5 giây, cấu hình được) | Đã chạy thật | `deliverables/evidence/kafka_producer_*.json` |
+| Spark Structured Streaming: lọc fraud, chuẩn hóa, quy đổi VND | Đã chạy thật (local[2]) | `deliverables/evidence/spark_*_batches.jsonl` |
+| Tỷ giá: API → Web Scraping dự phòng → tỷ giá tĩnh | API đã chạy thật; nhánh dự phòng kiểm bằng unit test | `tests/unit/test_fx.py` |
+| HDFS (Hadoop 3.2.4 single node) + adapter WebHDFS | Đã chạy thật | `deliverables/evidence/hdfs_export_manifest.json` |
+| Thống kê merchant/ngày/tháng/năm + CSV cho Power BI | Đã chạy thật, đối soát khớp 100% | `deliverables/evidence/reconciliation.json` |
+| Chế độ local không cần Kafka/Spark/HDFS | Đã chạy thật | `deliverables/evidence/local_run_*.json` |
+| Airflow DAG `credit_card_daily_analytics` | `airflow dags test` thành công trong Docker; lịch chạy nhiều ngày chưa kiểm chứng | `deliverables/evidence/airflow_dags_test.log` |
+| Power BI dashboard | **Chưa làm/chưa kiểm chứng** — chỉ có CSV và hướng dẫn | `docs/modules/powerbi.md` |
+
+Dataset: IBM synthetic credit card transactions (dữ liệu **tổng hợp**, Apache 2.0) — xem [data/DATASET_SOURCE.md](data/DATASET_SOURCE.md).
+Data contract: [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md). Cài đặt/chạy: [docs/setup.md](docs/setup.md).
+Báo cáo: `deliverables/report/`, slide: `deliverables/slides/`.
+
+Chạy nhanh (không cần hạ tầng):
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/run_local_pipeline.py
+python -m pytest tests -q
+```
+
 ## 2. Kiến trúc dự kiến
 
 ```mermaid

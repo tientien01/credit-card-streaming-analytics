@@ -23,8 +23,12 @@ data/raw/*
 !data/raw/.gitkeep
 data/exports/*
 !data/exports/.gitkeep
+data/lake/
+data/stream/
 
 # IDE / OS
+.vs/
+~$*
 .vscode/
 .idea/
 .DS_Store
@@ -32,3 +36,6 @@ Thumbs.db
 
 # Large deliverables
 *.mp4
+
+# Report build
+scripts/report/node_modules/

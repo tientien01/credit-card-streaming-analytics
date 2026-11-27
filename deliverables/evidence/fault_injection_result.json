@@ -1,0 +1,13 @@
+{
+  "valid": 20,
+  "fraud": 0,
+  "rejected": 7,
+  "reject_reasons": {
+    "invalid_datetime": 2,
+    "missing_fields": 1,
+    "malformed_json": 1,
+    "invalid_fraud_flag": 1,
+    "invalid_user": 1,
+    "invalid_amount": 1
+  }
+}

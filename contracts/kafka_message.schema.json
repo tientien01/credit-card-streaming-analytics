@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "credit-card-transactions/kafka_message/1.0.0",
+  "title": "Kafka message: credit-card-transactions",
+  "description": "Một message = một dòng CSV nguồn. Producer KHÔNG biến đổi giá trị (giữ nguyên chuỗi); mọi kiểm tra/chuẩn hóa thuộc về processing. Kafka key = txn_id (UTF-8).",
+  "type": "object",
+  "required": ["schema_version", "txn_id", "source_row", "user", "card", "year", "month", "day", "time", "amount",
+               "use_chip", "merchant_name", "merchant_city", "merchant_state", "zip", "mcc", "errors", "is_fraud",
+               "produced_at"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "txn_id": {"type": "string", "pattern": "^U.+-C.+-R[0-9]{6,}$", "description": "U<user>-C<card>-R<source_row 6 chữ số>; khóa chống đếm trùng"},
+    "source_row": {"type": "integer", "minimum": 1, "description": "Số thứ tự dòng dữ liệu trong CSV (1 = dòng đầu sau header)"},
+    "user": {"type": "string", "description": "CSV: User"},
+    "card": {"type": "string", "description": "CSV: Card"},
+    "year": {"type": "string", "description": "CSV: Year"},
+    "month": {"type": "string", "description": "CSV: Month"},
+    "day": {"type": "string", "description": "CSV: Day"},
+    "time": {"type": "string", "description": "CSV: Time, dạng HH:MM"},
+    "amount": {"type": "string", "description": "CSV: Amount, USD có ký hiệu $, có thể âm (vd. $-473.00)"},
+    "use_chip": {"type": "string", "description": "CSV: Use Chip (Swipe/Chip/Online Transaction)"},
+    "merchant_name": {"type": "string", "description": "CSV: Merchant Name (mã số đã ẩn danh hóa trong dataset)"},
+    "merchant_city": {"type": "string", "description": "CSV: Merchant City; 'ONLINE' với giao dịch trực tuyến"},
+    "merchant_state": {"type": "string", "description": "CSV: Merchant State; rỗng với ONLINE; có thể là tên quốc gia"},
+    "zip": {"type": "string", "description": "CSV: Zip (vd. '91750.0'), có thể rỗng"},
+    "mcc": {"type": "string", "description": "CSV: MCC"},
+    "errors": {"type": "string", "description": "CSV: Errors?, rỗng nếu không lỗi; nhiều lỗi cách nhau dấu phẩy"},
+    "is_fraud": {"type": "string", "description": "CSV: Is Fraud? (Yes/No)"},
+    "produced_at": {"type": "string", "format": "date-time", "description": "Thời điểm producer gửi (UTC, ISO-8601)"},
+    "_extra_fields": {"type": "integer", "description": "Chỉ xuất hiện khi dòng CSV thừa cột; processing sẽ loại (column_count_mismatch)"}
+  },
+  "additionalProperties": false,
+  "examples": [{
+    "schema_version": "1.0.0", "txn_id": "U0-C0-R000001", "source_row": 1, "user": "0", "card": "0",
+    "year": "2002", "month": "9", "day": "1", "time": "06:21", "amount": "$134.09", "use_chip": "Swipe Transaction",
+    "merchant_name": "3527213246127876953", "merchant_city": "La Verne", "merchant_state": "CA", "zip": "91750.0",
+    "mcc": "5300", "errors": "", "is_fraud": "No", "produced_at": "2026-11-27T07:11:21.105+00:00"
+  }]
+}
