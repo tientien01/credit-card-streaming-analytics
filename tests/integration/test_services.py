@@ -1,5 +1,6 @@
 """Kiểm thử tích hợp với dịch vụ thật — tự SKIP nếu dịch vụ không chạy (không giả lập thành công)."""
 import json
+import os
 import time
 import uuid
 
@@ -46,6 +47,9 @@ def test_kafka_produce_consume(make_msg):
         assert [k for k, _ in got] == [m["txn_id"] for m in sent]
         assert got[0][1]["amount"] == "$134.09"
     finally:
-        admin.delete_topics([topic])  # chỉ xóa topic tạm do chính test tạo
+        # Chỉ xóa topic tạm do chính test tạo. Trên Windows, xóa topic làm broker tự tắt (KAFKA-1194:
+        # không đổi tên được thư mục segment đang mở) -> giữ lại topic tạm.
+        if os.name != "nt":
+            admin.delete_topics([topic])
         admin.close()
         time.sleep(0.5)

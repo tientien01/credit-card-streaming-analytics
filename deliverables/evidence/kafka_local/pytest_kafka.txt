@@ -1,0 +1,24 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.10.21, pytest-9.1.1, pluggy-1.7.0 -- D:\Study\HCMUS\2026-2027_HK1\XLDLTT\TH\TH9-10\credit-card-streaming-analytics\.venv\Scripts\python.exe
+rootdir: D:\Study\HCMUS\2026-2027_HK1\XLDLTT\TH\TH9-10\credit-card-streaming-analytics
+collecting ... collected 7 items
+
+tests/unit/test_ingestion.py::test_iter_messages_maps_fields PASSED      [ 14%]
+tests/unit/test_ingestion.py::test_iter_messages_start_and_limit PASSED  [ 28%]
+tests/unit/test_ingestion.py::test_missing_column_fails_fast PASSED      [ 42%]
+tests/unit/test_ingestion.py::test_extra_columns_flagged PASSED          [ 57%]
+tests/unit/test_ingestion.py::test_interval_within_bounds PASSED         [ 71%]
+tests/unit/test_ingestion.py::test_zero_interval_and_validation PASSED   [ 85%]
+tests/integration/test_services.py::test_kafka_produce_consume PASSED    [100%]
+
+============================== warnings summary ===============================
+tests/integration/test_services.py::test_kafka_produce_consume
+  D:\Study\HCMUS\2026-2027_HK1\XLDLTT\TH\TH9-10\credit-card-streaming-analytics\tests\integration\test_services.py:38: DeprecationWarning: key_serializer does not implement kafka.serializer.Serializer
+    sink = KafkaSink("localhost:9092", topic)
+
+tests/integration/test_services.py::test_kafka_produce_consume
+  D:\Study\HCMUS\2026-2027_HK1\XLDLTT\TH\TH9-10\credit-card-streaming-analytics\tests\integration\test_services.py:38: DeprecationWarning: value_serializer does not implement kafka.serializer.Serializer
+    sink = KafkaSink("localhost:9092", topic)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 7 passed, 2 warnings in 17.17s ========================
