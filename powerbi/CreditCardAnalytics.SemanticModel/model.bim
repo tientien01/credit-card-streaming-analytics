@@ -1,0 +1,593 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Giao dịch\",\"Lịch\",\"Xếp hạng\",\"Lần xuất dữ liệu\",\"WebHdfsHost\",\"WebHdfsUser\",\"ReadCreditCardExport\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "vi-VN",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "WebHdfsHost",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"http://127.0.0.1:9870\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]",
+        "kind": "m",
+        "lineageTag": "8449a49f-ce7b-4ff1-ac8f-18c37d095996"
+      },
+      {
+        "name": "WebHdfsUser",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"admin\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]",
+        "kind": "m",
+        "lineageTag": "6c55f2af-a3b2-458b-95b1-590b59c379f5"
+      },
+      {
+        "name": "ReadCreditCardExport",
+        "expression": [
+          "(fileName as text) as table =>",
+          "let",
+          "    Binary = Web.Contents(WebHdfsHost, [",
+          "        RelativePath = \"webhdfs/v1/credit_card_analytics/exports/\" & fileName,",
+          "        Query = [op = \"OPEN\", #\"user.name\" = WebHdfsUser]",
+          "    ]),",
+          "    Csv = Csv.Document(Binary, [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv])",
+          "in",
+          "    Table.PromoteHeaders(Csv, [PromoteAllScalars = true])"
+        ],
+        "kind": "m",
+        "lineageTag": "a537073b-518a-4a2b-a65a-539808384880"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "TransactionsCalendar",
+        "fromColumn": "Ngày",
+        "fromTable": "Giao dịch",
+        "toColumn": "Ngày",
+        "toTable": "Lịch"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Giao dịch",
+        "columns": [
+          {
+            "name": "Mã giao dịch",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "1e84c7b3-9b0e-4eab-8662-564943df885d",
+            "sourceColumn": "txn_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Người dùng",
+            "dataType": "string",
+            "lineageTag": "920a1fa1-55f4-4cc7-b49e-0aeedbd8b128",
+            "sourceColumn": "user_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ngày",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "lineageTag": "9c5a3f4b-cabf-48d9-973e-d1b588864fb8",
+            "sourceColumn": "txn_date_iso",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Năm",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "eebdaba9-544d-42c1-a1f1-466b87acd214",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tháng",
+            "dataType": "string",
+            "lineageTag": "8441c9f6-b81c-44ea-b12d-00ccf7600f60",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Giờ",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "562a4d88-ca78-4210-8c72-45b1f07af608",
+            "sourceColumn": "hour",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Loại ngày",
+            "dataType": "string",
+            "lineageTag": "073eb35a-a6a7-4630-baf4-fe2ea4f1384c",
+            "sourceColumn": "day_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Merchant",
+            "dataType": "string",
+            "lineageTag": "9213fd65-8f14-4992-a782-51167971a469",
+            "sourceColumn": "merchant_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Thành phố",
+            "dataType": "string",
+            "lineageTag": "7e0747e0-4ff7-4a8c-ac4a-e6eab2329cdc",
+            "sourceColumn": "merchant_city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Bang",
+            "dataType": "string",
+            "lineageTag": "f929d73b-ab0d-4ed6-8e5c-4e785a2cf186",
+            "sourceColumn": "merchant_state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "VNĐ",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "6545ab11-7a84-4452-a9fb-76ba2a696104",
+            "sourceColumn": "amount_vnd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Fraud",
+            "dataType": "boolean",
+            "isHidden": true,
+            "lineageTag": "04036174-128a-4dfd-b976-ef57ae827b41",
+            "sourceColumn": "is_fraud",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Có lỗi",
+            "dataType": "boolean",
+            "isHidden": true,
+            "lineageTag": "4b63084d-450f-456a-b655-e97941425436",
+            "sourceColumn": "has_error",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Thời điểm",
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy HH:mm:ss",
+            "isHidden": true,
+            "lineageTag": "ad2a54c1-0b89-4341-ae2e-e4e135ef4446",
+            "sourceColumn": "txn_datetime",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tiếp nối 5 phút",
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "74f2145b-643c-4bf6-91c1-86bb63ec689b",
+            "sourceColumn": "within_five_minutes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Trạng thái",
+            "dataType": "string",
+            "expression": "IF('Giao dịch'[Fraud], \"Fraud\", IF('Giao dịch'[Có lỗi], \"Hợp lệ · có lỗi\", \"Hợp lệ\"))",
+            "lineageTag": "a1e44736-5cfb-45ad-81c2-fccf6635a82b",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "txn_time",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "062b3f28-ec37-4781-8de1-427e920559cf",
+            "sourceColumn": "txn_time",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "d702bc1a-7374-431d-8b00-8c98b4bc07de",
+        "measures": [
+          {
+            "name": "Số giao dịch thành công",
+            "expression": "CALCULATE(COUNTROWS('Giao dịch'), 'Giao dịch'[Fraud] = FALSE())",
+            "formatString": "#,0",
+            "lineageTag": "38d24f88-8cea-4b26-8b6a-3ae2c1e746ea"
+          },
+          {
+            "name": "Tổng giá trị (VNĐ)",
+            "expression": "CALCULATE(SUM('Giao dịch'[VNĐ]), 'Giao dịch'[Fraud] = FALSE())",
+            "formatString": "#,0",
+            "lineageTag": "b7f813ca-495b-449b-839e-737bde78832b"
+          },
+          {
+            "name": "Số giao dịch fraud",
+            "expression": "COALESCE(CALCULATE(COUNTROWS('Giao dịch'), 'Giao dịch'[Fraud] = TRUE()), 0)",
+            "formatString": "#,0",
+            "lineageTag": "96598956-2f53-40af-bcd0-578abe9e9bbf"
+          },
+          {
+            "name": "Tỷ lệ fraud",
+            "expression": "DIVIDE([Số giao dịch fraud], COUNTROWS('Giao dịch'))",
+            "formatString": "0.00%",
+            "lineageTag": "9472b475-cc41-4e0a-97eb-627d4ba2f4cd"
+          },
+          {
+            "name": "Số giao dịch có lỗi",
+            "expression": "COALESCE(CALCULATE(COUNTROWS('Giao dịch'), 'Giao dịch'[Có lỗi] = TRUE()), 0)",
+            "formatString": "#,0",
+            "lineageTag": "210c8e41-d277-45a4-928a-080580f7b2e1"
+          },
+          {
+            "name": "Số giao dịch từ 10 triệu VNĐ",
+            "expression": "CALCULATE([Số giao dịch thành công], 'Giao dịch'[VNĐ] >= 10000000)",
+            "formatString": "#,0",
+            "lineageTag": "270222ba-6559-44d7-9c58-2565276338d3"
+          },
+          {
+            "name": "Giá trị trung bình (VNĐ)",
+            "expression": "DIVIDE([Tổng giá trị (VNĐ)], [Số giao dịch thành công])",
+            "formatString": "#,0",
+            "lineageTag": "e57b1a52-b07d-47ae-80c9-7be27e82ccbd"
+          },
+          {
+            "name": "Giao dịch tiếp nối trong 5 phút",
+            "expression": "SUM('Giao dịch'[Tiếp nối 5 phút])",
+            "formatString": "#,0",
+            "lineageTag": "e98c294f-5e25-459d-9140-3620549335ae"
+          },
+          {
+            "name": "Ngưỡng giao dịch theo giờ",
+            "expression": [
+              "VAR Hours = ADDCOLUMNS(GENERATESERIES(0, 23), \"@Count\", VAR H = [Value] RETURN COALESCE(CALCULATE([Số giao dịch thành công], 'Giao dịch'[Giờ] = H), 0))",
+              "RETURN AVERAGEX(Hours, [@Count]) + 2 * STDEVX.P(Hours, [@Count])"
+            ],
+            "formatString": "#,0.0",
+            "lineageTag": "b6c063e8-1970-4bff-b410-ebc4bf0b1cc1"
+          },
+          {
+            "name": "Cảnh báo theo giờ",
+            "expression": "IF(ISINSCOPE('Giao dịch'[Giờ]) && [Số giao dịch thành công] > [Ngưỡng giao dịch theo giờ], \"Cao\")",
+            "lineageTag": "8e122f2d-7baf-4362-a970-7197d04a46b1"
+          },
+          {
+            "name": "Cảnh báo tỷ lệ fraud",
+            "expression": [
+              "VAR Baseline = [Tỷ lệ fraud tham chiếu]",
+              "RETURN IF(COUNTROWS('Giao dịch') >= 30 && Baseline > 0 && [Tỷ lệ fraud] >= 2 * Baseline, \"Cao\")"
+            ],
+            "lineageTag": "884c1e96-5afe-4251-925e-bbb138fbc2bc"
+          },
+          {
+            "name": "Lỗi cao hơn trung bình",
+            "expression": [
+              "VAR AverageErrors = AVERAGEX(ALLSELECTED('Giao dịch'[Người dùng]), [Số giao dịch có lỗi])",
+              "RETURN IF(ISINSCOPE('Giao dịch'[Người dùng]) && [Số giao dịch có lỗi] > AverageErrors, \"Cao\")"
+            ],
+            "lineageTag": "d57c32eb-9279-4db1-8a39-4d656c85763b"
+          },
+          {
+            "name": "Fraud cao hơn trung bình",
+            "expression": [
+              "VAR AverageFraud = AVERAGEX(ALLSELECTED('Giao dịch'[Người dùng]), [Số giao dịch fraud])",
+              "RETURN IF(ISINSCOPE('Giao dịch'[Người dùng]) && [Số giao dịch fraud] > AverageFraud, \"Cao\")"
+            ],
+            "lineageTag": "0ee06f2b-534c-436d-992d-fc5af48ae638"
+          },
+          {
+            "name": "Chỉ số xếp hạng",
+            "expression": "IF(SELECTEDVALUE('Xếp hạng'[Tiêu chí]) = \"Số giao dịch\", [Số giao dịch thành công], [Tổng giá trị (VNĐ)])",
+            "formatString": "#,0",
+            "lineageTag": "5893113e-dea2-454a-bed8-30a9c64b4736"
+          },
+          {
+            "name": "Điểm Top 10 merchant",
+            "expression": [
+              "VAR Merchant = SELECTEDVALUE('Giao dịch'[Merchant])",
+              "VAR Eligible = FILTER(ADDCOLUMNS(ALLSELECTED('Giao dịch'[Merchant]), \"@Score\", [Chỉ số xếp hạng]), NOT ISBLANK([@Score]))",
+              "VAR Leaders = TOPN(10, Eligible, [@Score], DESC, 'Giao dịch'[Merchant], ASC)",
+              "RETURN IF(ISINSCOPE('Giao dịch'[Merchant]) && CONTAINS(Leaders, 'Giao dịch'[Merchant], Merchant), [Chỉ số xếp hạng])"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "bcac0a12-7042-4a41-a932-496b951d305f"
+          },
+          {
+            "name": "Tiêu đề Top 10",
+            "expression": "\"Top 10 merchant · \" & SELECTEDVALUE('Xếp hạng'[Tiêu chí], \"Tổng giá trị (VNĐ)\")",
+            "lineageTag": "12ca0d78-0cc3-4408-8036-ce753fddb213"
+          },
+          {
+            "name": "Tên merchant đang xem",
+            "expression": "COALESCE(SELECTEDVALUE('Giao dịch'[Merchant]), \"Chọn merchant từ trang phân tích\")",
+            "lineageTag": "b1b1ccbf-7261-484e-be80-b21839413827"
+          },
+          {
+            "name": "Tiêu đề chi tiết merchant",
+            "expression": "\"Chi tiết merchant · \" & [Tên merchant đang xem]",
+            "lineageTag": "449adb3e-fffc-4bfe-90fa-0854a04e930d"
+          },
+          {
+            "name": "Khoảng dữ liệu",
+            "expression": [
+              "VAR FirstDate = MIN('Giao dịch'[Ngày])",
+              "VAR LastDate = MAX('Giao dịch'[Ngày])",
+              "RETURN IF(ISBLANK(FirstDate), \"Không có giao dịch trong kỳ\", FORMAT(FirstDate, \"dd/MM/yyyy\") & \" – \" & FORMAT(LastDate, \"dd/MM/yyyy\"))"
+            ],
+            "lineageTag": "a0188d1a-39f4-4899-9171-0febe2fdae75"
+          },
+          {
+            "name": "Trung bình giao dịch mỗi ngày",
+            "expression": "DIVIDE(COALESCE([Số giao dịch thành công], 0), COUNTROWS('Lịch'))",
+            "formatString": "#,0.0",
+            "lineageTag": "9374d0b2-f2ce-48a1-813e-13ef3b38412e"
+          },
+          {
+            "name": "CSV xuất lúc",
+            "expression": "COALESCE(MAX('Lần xuất dữ liệu'[Thời điểm xuất UTC]), \"Chưa có thời điểm xuất\")",
+            "lineageTag": "0b776a27-1c8c-414d-8af1-e0093470c29f"
+          },
+          {
+            "name": "Tỷ lệ fraud tham chiếu",
+            "expression": "CALCULATE([Tỷ lệ fraud], ALLSELECTED('Giao dịch'[Merchant]), ALLSELECTED('Giao dịch'[Thành phố]), ALLSELECTED('Giao dịch'[Bang]))",
+            "formatString": "0.00%",
+            "lineageTag": "c655a94b-7ea5-45b3-a4f4-aff403013ade"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Giao dịch",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    ReadExport = (fileName as text, fraud as logical) as table =>",
+                "        let",
+                "            Headers = ReadCreditCardExport(fileName),",
+                "            Selected = Table.SelectColumns(Headers, {\"txn_id\", \"user_id\", \"txn_date_iso\", \"txn_time\",",
+                "                \"year\", \"hour\", \"merchant_name\", \"merchant_city\", \"merchant_state\", \"amount_vnd\", \"has_error\"}),",
+                "            Typed = Table.TransformColumnTypes(Selected, {{\"year\", Int64.Type}, {\"hour\", Int64.Type},",
+                "                {\"amount_vnd\", Int64.Type}, {\"has_error\", type logical}}, \"en-US\"),",
+                "            Dates = Table.TransformColumns(Typed, {{\"txn_date_iso\", each Date.FromText(_, [Format = \"yyyy-MM-dd\", Culture = \"en-US\"]), type date}}),",
+                "            FraudFlag = Table.AddColumn(Dates, \"is_fraud\", each fraud, type logical)",
+                "        in",
+                "            FraudFlag,",
+                "    Combined = Table.Combine({ReadExport(\"transactions_valid.csv\", false), ReadExport(\"transactions_fraud.csv\", true)}),",
+                "    Period = Table.AddColumn(Combined, \"year_month\", each Date.ToText([txn_date_iso], [Format = \"yyyy-MM\", Culture = \"en-US\"]), type text),",
+                "    DayType = Table.AddColumn(Period, \"day_type\", each if Date.DayOfWeek([txn_date_iso], Day.Monday) >= 5 then \"Cuối tuần\" else \"Ngày thường\", type text),",
+                "    Timestamp = Table.AddColumn(DayType, \"txn_datetime\", each DateTime.FromText(",
+                "        Date.ToText([txn_date_iso], [Format = \"yyyy-MM-dd\", Culture = \"en-US\"]) & \" \" & [txn_time],",
+                "        [Format = \"yyyy-MM-dd HH:mm:ss\", Culture = \"en-US\"]), type datetime),",
+                "    MarkSequences = (transactions as table) as table =>",
+                "        let",
+                "            Sorted = Table.Buffer(Table.Sort(transactions, {{\"txn_datetime\", Order.Ascending}, {\"txn_id\", Order.Ascending}})),",
+                "            Times = List.Buffer(Sorted[txn_datetime]),",
+                "            Indexed = Table.AddIndexColumn(Sorted, \"row_index\", 0, 1, Int64.Type),",
+                "            Marked = Table.AddColumn(Indexed, \"within_five_minutes\",",
+                "                each if [row_index] = 0 or [user_id] = null or [user_id] = \"\" then 0",
+                "                else if Duration.TotalMinutes([txn_datetime] - Times{[row_index] - 1}) <= 5 then 1 else 0, Int64.Type)",
+                "        in",
+                "            Table.RemoveColumns(Marked, {\"row_index\"}),",
+                "    Grouped = Table.Group(Timestamp, {\"user_id\"}, {{\"Rows\", MarkSequences, type table}}),",
+                "    OutputType = Value.Type(Table.AddColumn(Timestamp, \"within_five_minutes\", each 0, Int64.Type)),",
+                "    Result = Table.Combine(Grouped[Rows], OutputType)",
+                "in",
+                "    Result"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lịch",
+        "columns": [
+          {
+            "name": "Ngày",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "isKey": true,
+            "lineageTag": "ad3cdcf4-3f26-426b-b9b6-2901b90fcb64",
+            "sourceColumn": "Ngày",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Năm",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "e6876149-3b7d-4c34-8a1f-baf45bd914f1",
+            "sourceColumn": "Năm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Số tháng",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "01508b2e-a801-48db-bd71-7b8af4806904",
+            "sourceColumn": "Số tháng",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tháng",
+            "dataType": "string",
+            "lineageTag": "eb4933e3-f709-4370-a783-0c1b42e9ac3d",
+            "sortByColumn": "Số tháng",
+            "sourceColumn": "Tháng",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tháng / năm",
+            "dataType": "string",
+            "lineageTag": "60e39160-650f-4893-a8d5-174c59c4e3be",
+            "sourceColumn": "Tháng / năm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Loại ngày",
+            "dataType": "string",
+            "lineageTag": "75104a20-4113-4488-9137-429e3cef5c06",
+            "sourceColumn": "Loại ngày",
+            "summarizeBy": "none"
+          }
+        ],
+        "dataCategory": "Time",
+        "hierarchies": [
+          {
+            "name": "Thời gian",
+            "levels": [
+              {
+                "name": "Năm",
+                "column": "Năm",
+                "lineageTag": "c9c7a739-6f56-4466-8b7b-69015f46047b",
+                "ordinal": 0
+              },
+              {
+                "name": "Tháng",
+                "column": "Tháng",
+                "lineageTag": "3c263331-2a51-426d-ad7a-9adf1f7fbbb4",
+                "ordinal": 1
+              },
+              {
+                "name": "Ngày",
+                "column": "Ngày",
+                "lineageTag": "d5229ffc-6c67-459a-9d0d-27b4abe7ee4e",
+                "ordinal": 2
+              }
+            ],
+            "lineageTag": "46ea76fc-9fa2-485e-931a-d61e848d7e6a"
+          }
+        ],
+        "lineageTag": "2d07299a-7d7f-4f12-a463-3aec863fceef",
+        "partitions": [
+          {
+            "name": "Lịch",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    ExportDates = (fileName as text) as list => ReadCreditCardExport(fileName)[txn_date_iso],",
+                "    RawDates = List.Combine({ExportDates(\"transactions_valid.csv\"), ExportDates(\"transactions_fraud.csv\")}),",
+                "    Dates = List.Buffer(List.Transform(List.RemoveNulls(RawDates),",
+                "        each Date.FromText(_, [Format = \"yyyy-MM-dd\", Culture = \"en-US\"]))),",
+                "    FirstDate = List.Min(Dates, #date(2000, 1, 1)),",
+                "    LastDate = List.Max(Dates, FirstDate),",
+                "    Days = List.Dates(FirstDate, Duration.Days(LastDate - FirstDate) + 1, #duration(1, 0, 0, 0)),",
+                "    Calendar = Table.FromColumns({Days}, type table [Ngày = date]),",
+                "    WithYear = Table.AddColumn(Calendar, \"Năm\", each Date.Year([Ngày]), Int64.Type),",
+                "    WithMonthNumber = Table.AddColumn(WithYear, \"Số tháng\", each Date.Month([Ngày]), Int64.Type),",
+                "    WithMonth = Table.AddColumn(WithMonthNumber, \"Tháng\",",
+                "        each Date.ToText([Ngày], [Format = \"MM\", Culture = \"en-US\"]), type text),",
+                "    WithMonthYear = Table.AddColumn(WithMonth, \"Tháng / năm\",",
+                "        each Date.ToText([Ngày], [Format = \"yyyy-MM\", Culture = \"en-US\"]), type text),",
+                "    Result = Table.AddColumn(WithMonthYear, \"Loại ngày\",",
+                "        each if Date.DayOfWeek([Ngày], Day.Monday) >= 5 then \"Cuối tuần\" else \"Ngày thường\", type text)",
+                "in",
+                "    Result"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Xếp hạng",
+        "columns": [
+          {
+            "name": "Tiêu chí",
+            "dataType": "string",
+            "lineageTag": "633b18bb-b44e-40e9-9ab3-172be935b4ca",
+            "sourceColumn": "Tiêu chí",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "01d8dfb8-01fa-4bc6-a046-78bd72a243af",
+        "partitions": [
+          {
+            "name": "Xếp hạng",
+            "mode": "import",
+            "source": {
+              "expression": "#table(type table [Tiêu chí = text], {{\"Tổng giá trị (VNĐ)\"}, {\"Số giao dịch\"}})",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lần xuất dữ liệu",
+        "columns": [
+          {
+            "name": "Thời điểm xuất UTC",
+            "dataType": "string",
+            "lineageTag": "094ee72e-443a-4279-b1b4-0f9d2249d286",
+            "sourceColumn": "generated_at",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "efbbdf96-205d-4ecd-b0d5-fd0be81a8b89",
+        "partitions": [
+          {
+            "name": "Lần xuất dữ liệu",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Binary = try Web.Contents(WebHdfsHost, [",
+                "        RelativePath = \"webhdfs/v1/credit_card_analytics/exports/kpi_summary.csv\",",
+                "        Query = [op = \"OPEN\", #\"user.name\" = WebHdfsUser]",
+                "    ]) otherwise null,",
+                "    Output = if Binary = null then #table(type table [generated_at = text], {})",
+                "        else Table.SelectColumns(Table.PromoteHeaders(Csv.Document(Binary,",
+                "            [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]), {\"generated_at\"}),",
+                "    TextOutput = Table.TransformColumnTypes(Output, {{\"generated_at\", type text}})",
+                "in",
+                "    TextOutput"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

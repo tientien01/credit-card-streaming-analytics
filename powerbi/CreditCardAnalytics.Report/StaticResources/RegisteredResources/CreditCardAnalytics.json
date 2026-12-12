@@ -1,0 +1,34 @@
+{
+  "name": "Credit Card Analytics",
+  "dataColors": [
+    "#1D56AD",
+    "#087F85",
+    "#A6530A",
+    "#5775AD",
+    "#8C6988",
+    "#4E7293"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#172B44",
+  "tableAccent": "#1D56AD",
+  "good": "#087F85",
+  "neutral": "#A6530A",
+  "bad": "#B63C39",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#172B44"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#12253F"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 30,
+      "color": "#1D56AD"
+    }
+  }
+}
