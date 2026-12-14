@@ -1,0 +1,72 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.10.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\HP\AppData\Local\Programs\Python\Python310\python.exe
+rootdir: D:\Đại Học\Học kì 7\ODAP\BT08
+plugins: anyio-4.10.0, Faker-40.11.1, hydra-core-1.3.2, typeguard-4.4.4
+collecting ... collected 43 items
+
+tests/e2e/test_local_pipeline.py::test_local_end_to_end PASSED           [  2%]
+tests/integration/test_services.py::test_hdfs_webhdfs_roundtrip PASSED   [  4%]
+tests/integration/test_services.py::test_kafka_produce_consume PASSED    [  6%]
+tests/integration/test_spark_parity.py::test_parity PASSED               [  9%]
+tests/unit/test_fx.py::test_parse_vcb PASSED                             [ 11%]
+tests/unit/test_fx.py::test_api_first PASSED                             [ 13%]
+tests/unit/test_fx.py::test_fallback_to_scrape PASSED                    [ 16%]
+tests/unit/test_fx.py::test_fallback_to_static PASSED                    [ 18%]
+tests/unit/test_fx.py::test_cache_ttl PASSED                             [ 20%]
+tests/unit/test_ingestion.py::test_iter_messages_maps_fields PASSED      [ 23%]
+tests/unit/test_ingestion.py::test_iter_messages_start_and_limit PASSED  [ 25%]
+tests/unit/test_ingestion.py::test_missing_column_fails_fast PASSED      [ 27%]
+tests/unit/test_ingestion.py::test_extra_columns_flagged PASSED          [ 30%]
+tests/unit/test_ingestion.py::test_interval_within_bounds PASSED         [ 32%]
+tests/unit/test_ingestion.py::test_zero_interval_and_validation PASSED   [ 34%]
+tests/unit/test_storage_analytics.py::test_local_storage_roundtrip PASSED [ 37%]
+tests/unit/test_storage_analytics.py::test_csv_bool_lowercase PASSED     [ 39%]
+tests/unit/test_storage_analytics.py::test_hdfs_redirect_rewrite PASSED  [ 41%]
+tests/unit/test_storage_analytics.py::test_process_then_aggregate_excludes_fraud_and_dedupes PASSED [ 44%]
+tests/unit/test_transform.py::test_parse_amount[$134.09-134.09] PASSED   [ 46%]
+tests/unit/test_transform.py::test_parse_amount[$-473.00--473.0] PASSED  [ 48%]
+tests/unit/test_transform.py::test_parse_amount[-$5--5.0] PASSED         [ 51%]
+tests/unit/test_transform.py::test_parse_amount[12-12.0] PASSED          [ 53%]
+tests/unit/test_transform.py::test_parse_amount[ $0.50 -0.5] PASSED      [ 55%]
+tests/unit/test_transform.py::test_parse_amount_invalid[] PASSED         [ 58%]
+tests/unit/test_transform.py::test_parse_amount_invalid[abc] PASSED      [ 60%]
+tests/unit/test_transform.py::test_parse_amount_invalid[$1,000.00] PASSED [ 62%]
+tests/unit/test_transform.py::test_parse_amount_invalid[$$5] PASSED      [ 65%]
+tests/unit/test_transform.py::test_parse_amount_invalid[None] PASSED     [ 67%]
+tests/unit/test_transform.py::test_fraud_flag_variants PASSED            [ 69%]
+tests/unit/test_transform.py::test_valid_record_formats PASSED           [ 72%]
+tests/unit/test_transform.py::test_fraud_goes_to_fraud PASSED            [ 74%]
+tests/unit/test_transform.py::test_refund_and_error_kept_as_valid PASSED [ 76%]
+tests/unit/test_transform.py::test_rejected_reasons[over0-invalid_amount] PASSED [ 79%]
+tests/unit/test_transform.py::test_rejected_reasons[over1-invalid_datetime] PASSED [ 81%]
+tests/unit/test_transform.py::test_rejected_reasons[over2-invalid_datetime] PASSED [ 83%]
+tests/unit/test_transform.py::test_rejected_reasons[over3-invalid_datetime] PASSED [ 86%]
+tests/unit/test_transform.py::test_rejected_reasons[over4-invalid_time] PASSED [ 88%]
+tests/unit/test_transform.py::test_rejected_reasons[over5-missing_fields] PASSED [ 90%]
+tests/unit/test_transform.py::test_rejected_reasons[over6-invalid_fraud_flag] PASSED [ 93%]
+tests/unit/test_transform.py::test_rejected_reasons[over7-invalid_user] PASSED [ 95%]
+tests/unit/test_transform.py::test_rejected_reasons[over8-column_count_mismatch] PASSED [ 97%]
+tests/unit/test_transform.py::test_non_dict_rejected PASSED              [100%]
+
+============================== warnings summary ===============================
+tests/integration/test_services.py::test_kafka_produce_consume
+  D:\Đại Học\Học kì 7\ODAP\BT08\tests\integration\test_services.py:37: DeprecationWarning: key_serializer does not implement kafka.serializer.Serializer
+    sink = KafkaSink("localhost:9092", topic)
+
+tests/integration/test_services.py::test_kafka_produce_consume
+  D:\Đại Học\Học kì 7\ODAP\BT08\tests\integration\test_services.py:37: DeprecationWarning: value_serializer does not implement kafka.serializer.Serializer
+    sink = KafkaSink("localhost:9092", topic)
+
+tests/integration/test_spark_parity.py::test_parity
+  C:\Users\HP\AppData\Roaming\Python\Python310\site-packages\jupyter_client\connect.py:22: DeprecationWarning: Jupyter is migrating its paths to use standard platformdirs
+  given by the platformdirs library.  To remove this warning and
+  see the appropriate new directories, set the environment variable
+  `JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.
+  The use of platformdirs will be the default in `jupyter_core` v6
+    from jupyter_core.paths import jupyter_data_dir, jupyter_runtime_dir, secure_write
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 43 passed, 3 warnings in 94.70s (0:01:34) ==================
+SUCCESS: The process with PID 34020 (child process of PID 35468) has been terminated.
+SUCCESS: The process with PID 35468 (child process of PID 34800) has been terminated.
+SUCCESS: The process with PID 34800 (child process of PID 35628) has been terminated.

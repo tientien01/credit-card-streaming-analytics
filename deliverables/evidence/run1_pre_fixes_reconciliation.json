@@ -1,0 +1,52 @@
+{
+  "a": "data/exports",
+  "b": "data/exports/spark",
+  "tables": {
+    "agg_by_merchant": {
+      "rows_a": 543,
+      "rows_b": 543,
+      "keys_only_one_side": 0,
+      "count_mismatch": 0,
+      "usd_mismatch": 0,
+      "vnd_mismatch": 0,
+      "ok": true
+    },
+    "agg_by_day": {
+      "rows_a": 6227,
+      "rows_b": 6227,
+      "keys_only_one_side": 0,
+      "count_mismatch": 0,
+      "usd_mismatch": 0,
+      "vnd_mismatch": 0,
+      "ok": true
+    },
+    "agg_by_month": {
+      "rows_a": 210,
+      "rows_b": 210,
+      "keys_only_one_side": 0,
+      "count_mismatch": 0,
+      "usd_mismatch": 0,
+      "vnd_mismatch": 0,
+      "ok": true
+    },
+    "agg_by_year": {
+      "rows_a": 19,
+      "rows_b": 19,
+      "keys_only_one_side": 0,
+      "count_mismatch": 0,
+      "usd_mismatch": 0,
+      "vnd_mismatch": 0,
+      "ok": true
+    }
+  },
+  "source_check": {
+    "raw_rows": 19963,
+    "raw_non_fraud": 19936,
+    "raw_fraud": 27,
+    "raw_non_fraud_amount_usd": 1620374.41,
+    "export_txn_count": 19936,
+    "export_amount_usd": 1620374.41,
+    "ok": true
+  },
+  "all_ok": true
+}

@@ -1,0 +1,281 @@
+{
+  "storage_backend": "hdfs",
+  "source_root": "/credit_card_analytics",
+  "export_dir": "/opt/project/data/exports",
+  "valid_rows_read": 19936,
+  "fraud_rows_read": 27,
+  "rejected_rows_read": 0,
+  "valid_duplicates_dropped": 0,
+  "fraud_rows_in_valid_dropped": 0,
+  "kpi": {
+    "generated_at": "2026-11-27T08:18:06+00:00",
+    "storage_backend": "hdfs",
+    "valid_txn_count": 19936,
+    "valid_amount_usd": 1620374.41,
+    "valid_amount_vnd": 41826107227,
+    "fraud_excluded_count": 27,
+    "fraud_amount_usd": 2617.28,
+    "rejected_count": 0,
+    "merchant_count": 543,
+    "first_txn_date": "2002-09-01",
+    "last_txn_date": "2020-02-28",
+    "fx_rate": 25812.618974,
+    "fx_source": "api"
+  },
+  "reconciliation": {
+    "expected_txn_count": 19936,
+    "expected_amount_usd": 1620374.41,
+    "expected_amount_vnd": 41826107227,
+    "all_ok": true,
+    "tables": {
+      "agg_by_merchant": {
+        "txn_count_ok": true,
+        "amount_usd_ok": true,
+        "amount_vnd_ok": true
+      },
+      "agg_by_day": {
+        "txn_count_ok": true,
+        "amount_usd_ok": true,
+        "amount_vnd_ok": true
+      },
+      "agg_by_month": {
+        "txn_count_ok": true,
+        "amount_usd_ok": true,
+        "amount_vnd_ok": true
+      },
+      "agg_by_year": {
+        "txn_count_ok": true,
+        "amount_usd_ok": true,
+        "amount_vnd_ok": true
+      },
+      "agg_merchant_by_month": {
+        "txn_count_ok": true,
+        "amount_usd_ok": true,
+        "amount_vnd_ok": true
+      },
+      "agg_by_city": {
+        "txn_count_ok": true,
+        "amount_usd_ok": true,
+        "amount_vnd_ok": true
+      },
+      "agg_by_hour": {
+        "txn_count_ok": true,
+        "amount_usd_ok": true,
+        "amount_vnd_ok": true
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "agg_by_merchant.csv",
+      "rows": 543,
+      "columns": [
+        "merchant_name",
+        "txn_count",
+        "total_amount_usd",
+        "total_amount_vnd",
+        "refund_count",
+        "error_count",
+        "first_txn_date",
+        "last_txn_date",
+        "main_city"
+      ],
+      "bytes": 40136,
+      "published_to": "/credit_card_analytics/exports/agg_by_merchant.csv"
+    },
+    {
+      "file": "agg_by_day.csv",
+      "rows": 6227,
+      "columns": [
+        "txn_date_iso",
+        "txn_date",
+        "year",
+        "month",
+        "day",
+        "weekday",
+        "txn_count",
+        "total_amount_usd",
+        "total_amount_vnd",
+        "refund_count",
+        "error_count"
+      ],
+      "bytes": 354558,
+      "published_to": "/credit_card_analytics/exports/agg_by_day.csv"
+    },
+    {
+      "file": "agg_by_month.csv",
+      "rows": 210,
+      "columns": [
+        "year",
+        "month",
+        "year_month",
+        "txn_count",
+        "total_amount_usd",
+        "total_amount_vnd",
+        "refund_count",
+        "error_count"
+      ],
+      "bytes": 8605,
+      "published_to": "/credit_card_analytics/exports/agg_by_month.csv"
+    },
+    {
+      "file": "agg_by_year.csv",
+      "rows": 19,
+      "columns": [
+        "year",
+        "txn_count",
+        "total_amount_usd",
+        "total_amount_vnd",
+        "refund_count",
+        "error_count"
+      ],
+      "bytes": 752,
+      "published_to": "/credit_card_analytics/exports/agg_by_year.csv"
+    },
+    {
+      "file": "agg_merchant_by_month.csv",
+      "rows": 6749,
+      "columns": [
+        "merchant_name",
+        "year",
+        "month",
+        "year_month",
+        "txn_count",
+        "total_amount_usd",
+        "total_amount_vnd",
+        "refund_count",
+        "error_count"
+      ],
+      "bytes": 378462,
+      "published_to": "/credit_card_analytics/exports/agg_merchant_by_month.csv"
+    },
+    {
+      "file": "agg_by_city.csv",
+      "rows": 294,
+      "columns": [
+        "merchant_city",
+        "merchant_state",
+        "txn_count",
+        "total_amount_usd",
+        "total_amount_vnd",
+        "refund_count",
+        "error_count"
+      ],
+      "bytes": 10423,
+      "published_to": "/credit_card_analytics/exports/agg_by_city.csv"
+    },
+    {
+      "file": "agg_by_hour.csv",
+      "rows": 24,
+      "columns": [
+        "hour",
+        "txn_count",
+        "total_amount_usd",
+        "total_amount_vnd",
+        "refund_count",
+        "error_count"
+      ],
+      "bytes": 790,
+      "published_to": "/credit_card_analytics/exports/agg_by_hour.csv"
+    },
+    {
+      "file": "fraud_by_city.csv",
+      "rows": 7,
+      "columns": [
+        "merchant_city",
+        "merchant_state",
+        "fraud_count",
+        "fraud_amount_usd"
+      ],
+      "bytes": 203,
+      "published_to": "/credit_card_analytics/exports/fraud_by_city.csv"
+    },
+    {
+      "file": "transactions_valid.csv",
+      "rows": 19936,
+      "columns": [
+        "txn_id",
+        "user_id",
+        "card_id",
+        "card_key",
+        "txn_date",
+        "txn_time",
+        "txn_date_iso",
+        "year",
+        "month",
+        "day",
+        "hour",
+        "weekday",
+        "merchant_name",
+        "merchant_city",
+        "merchant_state",
+        "zip",
+        "mcc",
+        "use_chip",
+        "errors",
+        "has_error",
+        "is_refund",
+        "amount_usd",
+        "fx_rate",
+        "fx_source",
+        "amount_vnd"
+      ],
+      "bytes": 3494352,
+      "published_to": "/credit_card_analytics/exports/transactions_valid.csv"
+    },
+    {
+      "file": "transactions_fraud.csv",
+      "rows": 27,
+      "columns": [
+        "txn_id",
+        "user_id",
+        "card_id",
+        "card_key",
+        "txn_date",
+        "txn_time",
+        "txn_date_iso",
+        "year",
+        "month",
+        "day",
+        "hour",
+        "weekday",
+        "merchant_name",
+        "merchant_city",
+        "merchant_state",
+        "zip",
+        "mcc",
+        "use_chip",
+        "errors",
+        "has_error",
+        "is_refund",
+        "amount_usd",
+        "fx_rate",
+        "fx_source",
+        "amount_vnd"
+      ],
+      "bytes": 4837,
+      "published_to": "/credit_card_analytics/exports/transactions_fraud.csv"
+    },
+    {
+      "file": "kpi_summary.csv",
+      "rows": 1,
+      "columns": [
+        "generated_at",
+        "storage_backend",
+        "valid_txn_count",
+        "valid_amount_usd",
+        "valid_amount_vnd",
+        "fraud_excluded_count",
+        "fraud_amount_usd",
+        "rejected_count",
+        "merchant_count",
+        "first_txn_date",
+        "last_txn_date",
+        "fx_rate",
+        "fx_source"
+      ],
+      "bytes": 313,
+      "published_to": "/credit_card_analytics/exports/kpi_summary.csv"
+    }
+  ]
+}

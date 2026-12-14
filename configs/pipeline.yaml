@@ -1,0 +1,58 @@
+# Cấu hình mẫu của pipeline. Mọi khóa có thể ghi đè bằng biến môi trường (xem .env.example).
+# Không lưu mật khẩu/API key trong file này.
+
+dataset:
+  csv_path: data/raw/User0_credit_card_transactions.csv
+  encoding: utf-8
+
+producer:
+  # Khoảng nghỉ ngẫu nhiên (giây) giữa hai giao dịch: uniform(min, max). Đề bài: 1–5 giây.
+  min_interval_sec: 1.0
+  max_interval_sec: 5.0
+  random_seed: null          # đặt số nguyên để tái lập chuỗi khoảng nghỉ
+  max_records: null          # null = toàn bộ file
+  start_row: 1               # số thứ tự dòng dữ liệu bắt đầu (1 = dòng đầu sau header)
+
+kafka:
+  bootstrap_servers: localhost:9092
+  topic: credit-card-transactions
+  partitions: 1
+  replication_factor: 1
+  consumer_group: cc-local-processor
+
+fx:
+  base_currency: USD
+  target_currency: VND
+  api_url: https://open.er-api.com/v6/latest/USD
+  # Phương án dự phòng (Web Scraping): trang XML tỷ giá công khai của Vietcombank, cột "Transfer".
+  scrape_url: https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx
+  scrape_rate_column: Transfer
+  timeout_sec: 10
+  cache_ttl_sec: 3600
+  # Tỷ giá tĩnh chỉ dùng khi cả API lẫn scraping đều lỗi; luôn được gắn nhãn fx_source=static_fallback.
+  static_fallback_rate: 26000
+
+storage:
+  backend: local             # local | hdfs
+  local_root: data/lake
+  hdfs_uri: hdfs://localhost:9000
+  webhdfs_url: http://127.0.0.1:9870/webhdfs/v1  # dùng IP thay vì "localhost": Python thử IPv6 ::1 trước, chậm ~2 giây/request trên Windows
+  hdfs_user: null            # null = dùng tên user hệ điều hành
+  # WebHDFS redirect tới DataNode theo hostname máy (vd. MAY.mshome.net) — trên máy dev việc phân giải mất ~21 giây/lần.
+  # Ghi đè host DataNode: "127.0.0.1" khi chạy trên host, "host.docker.internal" khi chạy trong container.
+  webhdfs_datanode_host: 127.0.0.1
+  hdfs_root: /credit_card_analytics
+  layout:
+    valid: processed/valid
+    fraud: processed/fraud
+    rejected: processed/rejected
+    exports: exports
+
+processing:
+  batch_size: 500            # local processor: số message mỗi micro-batch
+  spark_trigger_sec: 10
+  spark_checkpoint_dir: checkpoints/spark_stream
+
+exports:
+  local_dir: data/exports
+  csv_encoding: utf-8-sig    # có BOM để Power BI/Excel nhận đúng UTF-8

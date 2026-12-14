@@ -1,0 +1,1025 @@
+{
+  "producer_full": {
+    "messages_sent": 19963,
+    "elapsed_sec": 16.539,
+    "planned_wait_total_sec": 0,
+    "planned_wait_min_sec": null,
+    "planned_wait_max_sec": null,
+    "measured_gap_min_sec": 0.0,
+    "measured_gap_max_sec": 0.096,
+    "measured_gap_mean_sec": 0.001,
+    "sink": "kafka",
+    "topic": "credit-card-transactions",
+    "csv": "data/raw/User0_credit_card_transactions.csv",
+    "min_interval": 0.0,
+    "max_interval": 0.0,
+    "kafka_send_errors": 0
+  },
+  "producer_rt": {
+    "messages_sent": 25,
+    "elapsed_sec": 62.939,
+    "planned_wait_total_sec": 62.46,
+    "planned_wait_min_sec": 1.15,
+    "planned_wait_max_sec": 4.905,
+    "measured_gap_min_sec": 1.16,
+    "measured_gap_max_sec": 4.922,
+    "measured_gap_mean_sec": 2.622,
+    "sink": "kafka",
+    "topic": "credit-card-transactions-rt",
+    "csv": "data/raw/User0_credit_card_transactions.csv",
+    "min_interval": 1.0,
+    "max_interval": 5.0,
+    "kafka_send_errors": 0
+  },
+  "spark_full_batches": [
+    {
+      "batch_id": 0,
+      "input": 5000,
+      "valid": 4987,
+      "fraud": 13,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T08:12:43+00:00",
+      "cumulative": {
+        "input": 5000,
+        "valid": 4987,
+        "fraud": 13,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 1
+      }
+    },
+    {
+      "batch_id": 1,
+      "input": 5000,
+      "valid": 4998,
+      "fraud": 2,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T08:13:04+00:00",
+      "cumulative": {
+        "input": 10000,
+        "valid": 9985,
+        "fraud": 15,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 2
+      }
+    },
+    {
+      "batch_id": 2,
+      "input": 5000,
+      "valid": 4990,
+      "fraud": 10,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T08:13:12+00:00",
+      "cumulative": {
+        "input": 15000,
+        "valid": 14975,
+        "fraud": 25,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 3
+      }
+    },
+    {
+      "batch_id": 3,
+      "input": 4963,
+      "valid": 4961,
+      "fraud": 2,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T08:13:16+00:00",
+      "cumulative": {
+        "input": 19963,
+        "valid": 19936,
+        "fraud": 27,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 4
+      }
+    }
+  ],
+  "spark_rt_batches": [
+    {
+      "batch_id": 1,
+      "input": 3,
+      "valid": 3,
+      "fraud": 0,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T07:36:06+00:00",
+      "cumulative": {
+        "input": 3,
+        "valid": 3,
+        "fraud": 0,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 1
+      }
+    },
+    {
+      "batch_id": 2,
+      "input": 10,
+      "valid": 10,
+      "fraud": 0,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T07:36:28+00:00",
+      "cumulative": {
+        "input": 13,
+        "valid": 13,
+        "fraud": 0,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 2
+      }
+    },
+    {
+      "batch_id": 3,
+      "input": 1,
+      "valid": 1,
+      "fraud": 0,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T07:36:33+00:00",
+      "cumulative": {
+        "input": 14,
+        "valid": 14,
+        "fraud": 0,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 3
+      }
+    },
+    {
+      "batch_id": 4,
+      "input": 2,
+      "valid": 2,
+      "fraud": 0,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T07:36:36+00:00",
+      "cumulative": {
+        "input": 16,
+        "valid": 16,
+        "fraud": 0,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 4
+      }
+    },
+    {
+      "batch_id": 5,
+      "input": 1,
+      "valid": 1,
+      "fraud": 0,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T07:36:40+00:00",
+      "cumulative": {
+        "input": 17,
+        "valid": 17,
+        "fraud": 0,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 5
+      }
+    },
+    {
+      "batch_id": 6,
+      "input": 1,
+      "valid": 1,
+      "fraud": 0,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T07:36:45+00:00",
+      "cumulative": {
+        "input": 18,
+        "valid": 18,
+        "fraud": 0,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 6
+      }
+    },
+    {
+      "batch_id": 7,
+      "input": 2,
+      "valid": 2,
+      "fraud": 0,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T07:36:50+00:00",
+      "cumulative": {
+        "input": 20,
+        "valid": 20,
+        "fraud": 0,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 7
+      }
+    },
+    {
+      "batch_id": 8,
+      "input": 1,
+      "valid": 1,
+      "fraud": 0,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T07:36:55+00:00",
+      "cumulative": {
+        "input": 21,
+        "valid": 21,
+        "fraud": 0,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 8
+      }
+    },
+    {
+      "batch_id": 9,
+      "input": 2,
+      "valid": 2,
+      "fraud": 0,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T07:37:00+00:00",
+      "cumulative": {
+        "input": 23,
+        "valid": 23,
+        "fraud": 0,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 9
+      }
+    },
+    {
+      "batch_id": 10,
+      "input": 2,
+      "valid": 2,
+      "fraud": 0,
+      "rejected": 0,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T07:37:05+00:00",
+      "cumulative": {
+        "input": 25,
+        "valid": 25,
+        "fraud": 0,
+        "rejected": 0,
+        "duplicate_in_batch": 0,
+        "batches": 10
+      }
+    }
+  ],
+  "hdfs_manifest": {
+    "storage_backend": "hdfs",
+    "source_root": "/credit_card_analytics",
+    "export_dir": "D:\\Đại Học\\Học kì 7\\ODAP\\BT08\\data\\exports",
+    "valid_rows_read": 19936,
+    "fraud_rows_read": 27,
+    "rejected_rows_read": 0,
+    "valid_duplicates_dropped": 0,
+    "fraud_rows_in_valid_dropped": 0,
+    "kpi": {
+      "generated_at": "2026-11-27T08:13:25+00:00",
+      "storage_backend": "hdfs",
+      "valid_txn_count": 19936,
+      "valid_amount_usd": 1620374.41,
+      "valid_amount_vnd": 41826107227,
+      "fraud_excluded_count": 27,
+      "fraud_amount_usd": 2617.28,
+      "rejected_count": 0,
+      "merchant_count": 543,
+      "first_txn_date": "2002-09-01",
+      "last_txn_date": "2020-02-28",
+      "fx_rate": 25812.618974,
+      "fx_source": "api"
+    },
+    "reconciliation": {
+      "expected_txn_count": 19936,
+      "expected_amount_usd": 1620374.41,
+      "expected_amount_vnd": 41826107227,
+      "all_ok": true,
+      "tables": {
+        "agg_by_merchant": {
+          "txn_count_ok": true,
+          "amount_usd_ok": true,
+          "amount_vnd_ok": true
+        },
+        "agg_by_day": {
+          "txn_count_ok": true,
+          "amount_usd_ok": true,
+          "amount_vnd_ok": true
+        },
+        "agg_by_month": {
+          "txn_count_ok": true,
+          "amount_usd_ok": true,
+          "amount_vnd_ok": true
+        },
+        "agg_by_year": {
+          "txn_count_ok": true,
+          "amount_usd_ok": true,
+          "amount_vnd_ok": true
+        },
+        "agg_merchant_by_month": {
+          "txn_count_ok": true,
+          "amount_usd_ok": true,
+          "amount_vnd_ok": true
+        },
+        "agg_by_city": {
+          "txn_count_ok": true,
+          "amount_usd_ok": true,
+          "amount_vnd_ok": true
+        },
+        "agg_by_hour": {
+          "txn_count_ok": true,
+          "amount_usd_ok": true,
+          "amount_vnd_ok": true
+        }
+      }
+    },
+    "files": [
+      {
+        "file": "agg_by_merchant.csv",
+        "rows": 543,
+        "columns": [
+          "merchant_name",
+          "txn_count",
+          "total_amount_usd",
+          "total_amount_vnd",
+          "refund_count",
+          "error_count",
+          "first_txn_date",
+          "last_txn_date",
+          "main_city"
+        ],
+        "bytes": 40133,
+        "published_to": "/credit_card_analytics/exports/agg_by_merchant.csv"
+      },
+      {
+        "file": "agg_by_day.csv",
+        "rows": 6227,
+        "columns": [
+          "txn_date_iso",
+          "txn_date",
+          "year",
+          "month",
+          "day",
+          "weekday",
+          "txn_count",
+          "total_amount_usd",
+          "total_amount_vnd",
+          "refund_count",
+          "error_count"
+        ],
+        "bytes": 354558,
+        "published_to": "/credit_card_analytics/exports/agg_by_day.csv"
+      },
+      {
+        "file": "agg_by_month.csv",
+        "rows": 210,
+        "columns": [
+          "year",
+          "month",
+          "year_month",
+          "txn_count",
+          "total_amount_usd",
+          "total_amount_vnd",
+          "refund_count",
+          "error_count"
+        ],
+        "bytes": 8605,
+        "published_to": "/credit_card_analytics/exports/agg_by_month.csv"
+      },
+      {
+        "file": "agg_by_year.csv",
+        "rows": 19,
+        "columns": [
+          "year",
+          "txn_count",
+          "total_amount_usd",
+          "total_amount_vnd",
+          "refund_count",
+          "error_count"
+        ],
+        "bytes": 752,
+        "published_to": "/credit_card_analytics/exports/agg_by_year.csv"
+      },
+      {
+        "file": "agg_merchant_by_month.csv",
+        "rows": 6749,
+        "columns": [
+          "merchant_name",
+          "year",
+          "month",
+          "year_month",
+          "txn_count",
+          "total_amount_usd",
+          "total_amount_vnd",
+          "refund_count",
+          "error_count"
+        ],
+        "bytes": 378462,
+        "published_to": "/credit_card_analytics/exports/agg_merchant_by_month.csv"
+      },
+      {
+        "file": "agg_by_city.csv",
+        "rows": 294,
+        "columns": [
+          "merchant_city",
+          "merchant_state",
+          "txn_count",
+          "total_amount_usd",
+          "total_amount_vnd",
+          "refund_count",
+          "error_count"
+        ],
+        "bytes": 10423,
+        "published_to": "/credit_card_analytics/exports/agg_by_city.csv"
+      },
+      {
+        "file": "agg_by_hour.csv",
+        "rows": 24,
+        "columns": [
+          "hour",
+          "txn_count",
+          "total_amount_usd",
+          "total_amount_vnd",
+          "refund_count",
+          "error_count"
+        ],
+        "bytes": 790,
+        "published_to": "/credit_card_analytics/exports/agg_by_hour.csv"
+      },
+      {
+        "file": "fraud_by_city.csv",
+        "rows": 7,
+        "columns": [
+          "merchant_city",
+          "merchant_state",
+          "fraud_count",
+          "fraud_amount_usd"
+        ],
+        "bytes": 203,
+        "published_to": "/credit_card_analytics/exports/fraud_by_city.csv"
+      },
+      {
+        "file": "transactions_valid.csv",
+        "rows": 19936,
+        "columns": [
+          "txn_id",
+          "user_id",
+          "card_id",
+          "card_key",
+          "txn_date",
+          "txn_time",
+          "txn_date_iso",
+          "year",
+          "month",
+          "day",
+          "hour",
+          "weekday",
+          "merchant_name",
+          "merchant_city",
+          "merchant_state",
+          "zip",
+          "mcc",
+          "use_chip",
+          "errors",
+          "has_error",
+          "is_refund",
+          "amount_usd",
+          "fx_rate",
+          "fx_source",
+          "amount_vnd"
+        ],
+        "bytes": 3494352,
+        "published_to": "/credit_card_analytics/exports/transactions_valid.csv"
+      },
+      {
+        "file": "transactions_fraud.csv",
+        "rows": 27,
+        "columns": [
+          "txn_id",
+          "user_id",
+          "card_id",
+          "card_key",
+          "txn_date",
+          "txn_time",
+          "txn_date_iso",
+          "year",
+          "month",
+          "day",
+          "hour",
+          "weekday",
+          "merchant_name",
+          "merchant_city",
+          "merchant_state",
+          "zip",
+          "mcc",
+          "use_chip",
+          "errors",
+          "has_error",
+          "is_refund",
+          "amount_usd",
+          "fx_rate",
+          "fx_source",
+          "amount_vnd"
+        ],
+        "bytes": 4837,
+        "published_to": "/credit_card_analytics/exports/transactions_fraud.csv"
+      },
+      {
+        "file": "kpi_summary.csv",
+        "rows": 1,
+        "columns": [
+          "generated_at",
+          "storage_backend",
+          "valid_txn_count",
+          "valid_amount_usd",
+          "valid_amount_vnd",
+          "fraud_excluded_count",
+          "fraud_amount_usd",
+          "rejected_count",
+          "merchant_count",
+          "first_txn_date",
+          "last_txn_date",
+          "fx_rate",
+          "fx_source"
+        ],
+        "bytes": 313,
+        "published_to": "/credit_card_analytics/exports/kpi_summary.csv"
+      }
+    ]
+  },
+  "reconciliation": {
+    "a": "data/exports",
+    "b": "data/exports/spark",
+    "tables": {
+      "agg_by_merchant": {
+        "rows_a": 543,
+        "rows_b": 543,
+        "keys_only_one_side": 0,
+        "count_mismatch": 0,
+        "usd_mismatch": 0,
+        "vnd_mismatch": 0,
+        "ok": true
+      },
+      "agg_by_day": {
+        "rows_a": 6227,
+        "rows_b": 6227,
+        "keys_only_one_side": 0,
+        "count_mismatch": 0,
+        "usd_mismatch": 0,
+        "vnd_mismatch": 0,
+        "ok": true
+      },
+      "agg_by_month": {
+        "rows_a": 210,
+        "rows_b": 210,
+        "keys_only_one_side": 0,
+        "count_mismatch": 0,
+        "usd_mismatch": 0,
+        "vnd_mismatch": 0,
+        "ok": true
+      },
+      "agg_by_year": {
+        "rows_a": 19,
+        "rows_b": 19,
+        "keys_only_one_side": 0,
+        "count_mismatch": 0,
+        "usd_mismatch": 0,
+        "vnd_mismatch": 0,
+        "ok": true
+      }
+    },
+    "source_check": {
+      "raw_rows": 19963,
+      "raw_non_fraud": 19936,
+      "raw_fraud": 27,
+      "raw_non_fraud_amount_usd": 1620374.41,
+      "export_txn_count": 19936,
+      "export_amount_usd": 1620374.41,
+      "ok": true
+    },
+    "all_ok": true
+  },
+  "fault": {
+    "valid": 20,
+    "fraud": 0,
+    "rejected": 7,
+    "reject_reasons": {
+      "invalid_datetime": 2,
+      "missing_fields": 1,
+      "malformed_json": 1,
+      "invalid_fraud_flag": 1,
+      "invalid_user": 1,
+      "invalid_amount": 1
+    }
+  },
+  "fault_batches": [
+    {
+      "batch_id": 0,
+      "input": 28,
+      "valid": 20,
+      "fraud": 0,
+      "rejected": 7,
+      "fx_rate": 25812.618974,
+      "fx_source": "api",
+      "processed_at": "2026-11-27T08:09:44+00:00",
+      "cumulative": {
+        "input": 28,
+        "valid": 20,
+        "fraud": 0,
+        "rejected": 7,
+        "duplicate_in_batch": 1,
+        "batches": 1
+      }
+    }
+  ],
+  "local_runs": [
+    "local_run_20261127T070128Z.json",
+    "local_run_20261127T081526Z.json"
+  ],
+  "local_run": {
+    "run_id": "20261127T081526Z",
+    "mode": "local_end_to_end",
+    "command": "python scripts/run_local_pipeline.py --export-dir data/exports/local_mode",
+    "dataset": "data/raw/User0_credit_card_transactions.csv",
+    "queue_file": "D:\\Đại Học\\Học kì 7\\ODAP\\BT08\\data\\stream\\messages_20261127T081526Z.jsonl",
+    "producer": {
+      "messages_sent": 19963,
+      "elapsed_sec": 0.775,
+      "planned_wait_total_sec": 0,
+      "planned_wait_min_sec": null,
+      "planned_wait_max_sec": null,
+      "measured_gap_min_sec": 0.0,
+      "measured_gap_max_sec": 0.033,
+      "measured_gap_mean_sec": 0.0
+    },
+    "processing": {
+      "run_id": "20261127T081526Z",
+      "storage_backend": "local",
+      "storage_root": "D:\\Đại Học\\Học kì 7\\ODAP\\BT08\\data\\lake\\run_20261127T081526Z",
+      "input_messages": 19963,
+      "valid": 19936,
+      "fraud_excluded": 27,
+      "rejected": 0,
+      "duplicate_skipped": 0,
+      "batches": 40,
+      "reject_reasons": {},
+      "valid_amount_usd": 1620374.41,
+      "valid_amount_vnd": 41826107227,
+      "fraud_amount_usd": 2617.28,
+      "fx_quote": {
+        "rate": 25812.618974,
+        "source": "api",
+        "fetched_at": "2026-11-27T08:15:28+00:00",
+        "detail": "https://open.er-api.com/v6/latest/USD (time_last_update_utc=Fri, 27 Nov 2026 00:02:31 +0000)"
+      },
+      "fx_fallback_attempts": [],
+      "elapsed_sec": 2.404
+    },
+    "analytics": {
+      "storage_backend": "local",
+      "source_root": "D:\\Đại Học\\Học kì 7\\ODAP\\BT08\\data\\lake\\run_20261127T081526Z",
+      "export_dir": "D:\\Đại Học\\Học kì 7\\ODAP\\BT08\\data\\exports\\local_mode",
+      "valid_rows_read": 19936,
+      "fraud_rows_read": 27,
+      "rejected_rows_read": 0,
+      "kpi": {
+        "generated_at": "2026-11-27T08:15:30+00:00",
+        "storage_backend": "local",
+        "valid_txn_count": 19936,
+        "valid_amount_usd": 1620374.41,
+        "valid_amount_vnd": 41826107227,
+        "fraud_excluded_count": 27,
+        "fraud_amount_usd": 2617.28,
+        "rejected_count": 0,
+        "merchant_count": 543,
+        "first_txn_date": "2002-09-01",
+        "last_txn_date": "2020-02-28",
+        "fx_rate": 25812.618974,
+        "fx_source": "api"
+      },
+      "reconciliation": {
+        "expected_txn_count": 19936,
+        "expected_amount_usd": 1620374.41,
+        "expected_amount_vnd": 41826107227,
+        "all_ok": true,
+        "tables": {
+          "agg_by_merchant": {
+            "txn_count_ok": true,
+            "amount_usd_ok": true,
+            "amount_vnd_ok": true
+          },
+          "agg_by_day": {
+            "txn_count_ok": true,
+            "amount_usd_ok": true,
+            "amount_vnd_ok": true
+          },
+          "agg_by_month": {
+            "txn_count_ok": true,
+            "amount_usd_ok": true,
+            "amount_vnd_ok": true
+          },
+          "agg_by_year": {
+            "txn_count_ok": true,
+            "amount_usd_ok": true,
+            "amount_vnd_ok": true
+          },
+          "agg_merchant_by_month": {
+            "txn_count_ok": true,
+            "amount_usd_ok": true,
+            "amount_vnd_ok": true
+          },
+          "agg_by_city": {
+            "txn_count_ok": true,
+            "amount_usd_ok": true,
+            "amount_vnd_ok": true
+          },
+          "agg_by_hour": {
+            "txn_count_ok": true,
+            "amount_usd_ok": true,
+            "amount_vnd_ok": true
+          }
+        }
+      }
+    },
+    "export_files": [
+      {
+        "file": "agg_by_merchant.csv",
+        "rows": 543
+      },
+      {
+        "file": "agg_by_day.csv",
+        "rows": 6227
+      },
+      {
+        "file": "agg_by_month.csv",
+        "rows": 210
+      },
+      {
+        "file": "agg_by_year.csv",
+        "rows": 19
+      },
+      {
+        "file": "agg_merchant_by_month.csv",
+        "rows": 6749
+      },
+      {
+        "file": "agg_by_city.csv",
+        "rows": 294
+      },
+      {
+        "file": "agg_by_hour.csv",
+        "rows": 24
+      },
+      {
+        "file": "fraud_by_city.csv",
+        "rows": 7
+      },
+      {
+        "file": "transactions_valid.csv",
+        "rows": 19936
+      },
+      {
+        "file": "transactions_fraud.csv",
+        "rows": 27
+      },
+      {
+        "file": "kpi_summary.csv",
+        "rows": 1
+      }
+    ],
+    "total_elapsed_sec": 4.43
+  },
+  "pytest_summary": "43 passed, 3 warnings in 94.70s (0:01:34)",
+  "agg_by_year": [
+    {
+      "year": 2002,
+      "txn_count": 329,
+      "total_amount_usd": 27891.46,
+      "total_amount_vnd": 719951632,
+      "refund_count": 15,
+      "error_count": 7
+    },
+    {
+      "year": 2003,
+      "txn_count": 1074,
+      "total_amount_usd": 92455.88,
+      "total_amount_vnd": 2386528414,
+      "refund_count": 26,
+      "error_count": 24
+    },
+    {
+      "year": 2004,
+      "txn_count": 1176,
+      "total_amount_usd": 94781.87,
+      "total_amount_vnd": 2446568291,
+      "refund_count": 46,
+      "error_count": 44
+    },
+    {
+      "year": 2005,
+      "txn_count": 1127,
+      "total_amount_usd": 92019.91,
+      "total_amount_vnd": 2375274880,
+      "refund_count": 44,
+      "error_count": 34
+    },
+    {
+      "year": 2006,
+      "txn_count": 1120,
+      "total_amount_usd": 91881.24,
+      "total_amount_vnd": 2371695428,
+      "refund_count": 35,
+      "error_count": 26
+    },
+    {
+      "year": 2007,
+      "txn_count": 1111,
+      "total_amount_usd": 93494.81,
+      "total_amount_vnd": 2413345896,
+      "refund_count": 33,
+      "error_count": 42
+    },
+    {
+      "year": 2008,
+      "txn_count": 1153,
+      "total_amount_usd": 95479.7,
+      "total_amount_vnd": 2464581117,
+      "refund_count": 29,
+      "error_count": 33
+    },
+    {
+      "year": 2009,
+      "txn_count": 1119,
+      "total_amount_usd": 91329.85,
+      "total_amount_vnd": 2357462610,
+      "refund_count": 38,
+      "error_count": 31
+    },
+    {
+      "year": 2010,
+      "txn_count": 1123,
+      "total_amount_usd": 88466.05,
+      "total_amount_vnd": 2283540443,
+      "refund_count": 31,
+      "error_count": 34
+    },
+    {
+      "year": 2011,
+      "txn_count": 1113,
+      "total_amount_usd": 89240.0,
+      "total_amount_vnd": 2303518126,
+      "refund_count": 32,
+      "error_count": 21
+    },
+    {
+      "year": 2012,
+      "txn_count": 1169,
+      "total_amount_usd": 99227.18,
+      "total_amount_vnd": 2561313385,
+      "refund_count": 48,
+      "error_count": 36
+    },
+    {
+      "year": 2013,
+      "txn_count": 1139,
+      "total_amount_usd": 95969.04,
+      "total_amount_vnd": 2477212273,
+      "refund_count": 45,
+      "error_count": 38
+    },
+    {
+      "year": 2014,
+      "txn_count": 1183,
+      "total_amount_usd": 94228.85,
+      "total_amount_vnd": 2432293382,
+      "refund_count": 42,
+      "error_count": 28
+    },
+    {
+      "year": 2015,
+      "txn_count": 1169,
+      "total_amount_usd": 92679.37,
+      "total_amount_vnd": 2392297266,
+      "refund_count": 30,
+      "error_count": 42
+    },
+    {
+      "year": 2016,
+      "txn_count": 1115,
+      "total_amount_usd": 89400.35,
+      "total_amount_vnd": 2307657162,
+      "refund_count": 34,
+      "error_count": 32
+    },
+    {
+      "year": 2017,
+      "txn_count": 1180,
+      "total_amount_usd": 92938.24,
+      "total_amount_vnd": 2398979380,
+      "refund_count": 42,
+      "error_count": 34
+    },
+    {
+      "year": 2018,
+      "txn_count": 1190,
+      "total_amount_usd": 90555.05,
+      "total_amount_vnd": 2337463005,
+      "refund_count": 37,
+      "error_count": 28
+    },
+    {
+      "year": 2019,
+      "txn_count": 1164,
+      "total_amount_usd": 94812.54,
+      "total_amount_vnd": 2447359972,
+      "refund_count": 35,
+      "error_count": 36
+    },
+    {
+      "year": 2020,
+      "txn_count": 182,
+      "total_amount_usd": 13523.02,
+      "total_amount_vnd": 349064565,
+      "refund_count": 6,
+      "error_count": 4
+    }
+  ],
+  "top_merchants": [
+    {
+      "merchant_name": "5817218446178736267",
+      "txn_count": 1642,
+      "total_amount_usd": 132005.93,
+      "total_amount_vnd": 3407418762,
+      "refund_count": 0,
+      "error_count": 58,
+      "first_txn_date": "2002-09-03",
+      "last_txn_date": "2020-02-28",
+      "main_city": "La Verne"
+    },
+    {
+      "merchant_name": "-727612092139916043",
+      "txn_count": 1759,
+      "total_amount_usd": 128023.32,
+      "total_amount_vnd": 3304617172,
+      "refund_count": 0,
+      "error_count": 44,
+      "first_txn_date": "2002-09-01",
+      "last_txn_date": "2020-02-28",
+      "main_city": "Monterey Park"
+    },
+    {
+      "merchant_name": "4060646732831064559",
+      "txn_count": 1723,
+      "total_amount_usd": 127341.41,
+      "total_amount_vnd": 3287015294,
+      "refund_count": 0,
+      "error_count": 51,
+      "first_txn_date": "2002-09-08",
+      "last_txn_date": "2020-02-25",
+      "main_city": "La Verne"
+    },
+    {
+      "merchant_name": "-34551508091458520",
+      "txn_count": 1542,
+      "total_amount_usd": 123538.72,
+      "total_amount_vnd": 3188857891,
+      "refund_count": 0,
+      "error_count": 49,
+      "first_txn_date": "2002-09-08",
+      "last_txn_date": "2020-02-28",
+      "main_city": "La Verne"
+    },
+    {
+      "merchant_name": "1913477460590765860",
+      "txn_count": 984,
+      "total_amount_usd": 115414.82,
+      "total_amount_vnd": 2979158767,
+      "refund_count": 0,
+      "error_count": 42,
+      "first_txn_date": "2002-09-13",
+      "last_txn_date": "2020-02-22",
+      "main_city": "La Verne"
+    }
+  ]
+}
