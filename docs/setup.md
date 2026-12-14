@@ -8,7 +8,7 @@ Toàn bộ luồng đã chạy thật ngày 14/12/2026 trên Windows 11 với c�
 
 | Thành phần | Phiên bản đã kiểm chứng | Ghi chú |
 |---|---|---|
-| Python (Windows) | 3.10 | 3.11 cũng được. PySpark 3.5.9 chưa hỗ trợ chính thức 3.12 trở lên |
+| Python (Windows) | 3.10 và 3.11 | PySpark 3.5.9 chưa hỗ trợ chính thức 3.12 trở lên |
 | JDK cho Spark và Kafka | Temurin 17 (`JAVA_HOME`) | Kafka 4.x bắt buộc JDK 17+ |
 | JDK cho Hadoop | Temurin 8 | `env.ps1` tự tìm JDK 8 ở `C:\Java\jdk8`, `C:\Java\jdk-1.8*`, `C:\Program Files\Eclipse Adoptium\jdk-8*`, `C:\Program Files\Java\jdk1.8*` |
 | Kafka | 4.3.1 (`C:\Kafka\kafka_2.13-4.3.1`) | Kafka 3.x KRaft cũng chạy được. Tự tìm ở `C:\Kafka\kafka_*`, `C:\kafka\kafka_*`, `C:\kafka_*` |
@@ -25,7 +25,7 @@ Toàn bộ luồng đã chạy thật ngày 14/12/2026 trên Windows 11 với c�
 ```powershell
 git clone https://github.com/tientien01/credit-card-streaming-analytics.git
 cd credit-card-streaming-analytics
-py -3.10 -m venv .venv                 # hoặc: python -m venv .venv (Python 3.10/3.11)
+py -3.11 -m venv .venv                 # hoặc py -3.10; xem các bản đã cài: py -0
 .\.venv\Scripts\python -m pip install -r requirements.txt
 Copy-Item .env.example .env            # không commit .env
 curl.exe -L -o data/raw/User0_credit_card_transactions.csv "https://drive.google.com/uc?export=download&id=1H568_bffz3xeoKr91ubaQEl6cbhJ7xxQ"

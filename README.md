@@ -27,7 +27,7 @@ Data contract: [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md). Báo c�
 Làm theo **[docs/setup.md](docs/setup.md)** (Kafka, Hadoop, Spark trên Windows; Airflow trong WSL). Tóm tắt:
 
 ```powershell
-py -3.10 -m venv .venv; .\.venv\Scripts\python -m pip install -r requirements.txt
+py -3.11 -m venv .venv; .\.venv\Scripts\python -m pip install -r requirements.txt
 powershell -ExecutionPolicy Bypass -File scripts\check_env.ps1        # kiểm tra môi trường, chỉ cách sửa
 powershell -ExecutionPolicy Bypass -File scripts\start_hdfs.ps1
 powershell -ExecutionPolicy Bypass -File scripts\start_kafka_local.ps1
