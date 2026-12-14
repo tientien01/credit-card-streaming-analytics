@@ -21,7 +21,7 @@ flowchart LR
     H --> F
 ```
 
-Spark xử lý giao dịch và quy đổi tiền. Mô-đun analytics khử trùng, đối soát và xuất CSV. Power BI đọc kết quả qua **WebHDFS** bằng Power Query, nhập dữ liệu vào mô hình rồi tính chỉ số theo bộ lọc của người xem. Bản demo trên Desktop đọc được CSV đã xuất trước đó. Lịch làm mới hằng ngày trên Service cần cấu hình gateway và thông tin kết nối của workspace. [Data contract](../../contracts/DATA_CONTRACT.md) · [DAG xuất CSV](../../airflow/dags/credit_card_daily.py) · [DAG refresh Power BI](../../powerbi/credit_card_powerbi_daily.py)
+Spark xử lý giao dịch và quy đổi tiền. Mô-đun analytics khử trùng, đối soát và xuất CSV. Power BI đọc kết quả qua **WebHDFS** bằng Power Query, nhập dữ liệu vào mô hình rồi tính chỉ số theo bộ lọc của người xem. Bản demo trên Desktop đọc được CSV đã xuất trước đó. Lịch làm mới hằng ngày trên Service cần cấu hình gateway và thông tin kết nối của workspace. [Data contract](../../contracts/DATA_CONTRACT.md) · [DAG xuất CSV](../../airflow/dags/credit_card_daily.py) · [Refresh Power BI](../../src/analytics/powerbi_refresh.py)
 
 ## Báo cáo gồm những gì?
 

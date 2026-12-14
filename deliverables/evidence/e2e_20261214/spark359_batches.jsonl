@@ -1,0 +1,1 @@
+{"batch_id": 0, "input": 20, "valid": 20, "fraud": 0, "rejected": 0, "fx_rate": 26075.640095, "fx_source": "api", "processed_at": "2026-12-14T14:21:30+00:00", "cumulative": {"input": 20, "valid": 20, "fraud": 0, "rejected": 0, "duplicate_in_batch": 0, "batches": 1}}

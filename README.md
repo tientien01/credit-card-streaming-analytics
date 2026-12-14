@@ -6,30 +6,41 @@
 
 Dự án xây dựng hệ thống mô phỏng và xử lý giao dịch thẻ tín dụng theo thời gian thực. Dữ liệu giao dịch từ CSV được gửi qua Kafka với khoảng thời gian ngẫu nhiên từ 1–5 giây, xử lý bằng Spark Streaming, lưu trữ trên Hadoop HDFS, tổng hợp và trực quan hóa bằng Power BI. Airflow hỗ trợ lập lịch cập nhật dữ liệu hằng ngày.
 
-### Trạng thái prototype (27/11/2026)
+### Trạng thái (14/12/2026)
 
 | Thành phần | Trạng thái | Minh chứng |
 |---|---|---|
-| Producer CSV → Kafka (1–5 giây, cấu hình được) | Đã chạy thật | `deliverables/evidence/kafka_producer_*.json` |
-| Spark Structured Streaming: lọc fraud, chuẩn hóa, quy đổi VND | Đã chạy thật (local[2]) | `deliverables/evidence/spark_*_batches.jsonl` |
+| Producer CSV → Kafka 4.3.1 cài trên máy (1–5 giây/giao dịch) | Đã chạy thật | `deliverables/evidence/e2e_20261214/`, `deliverables/evidence/kafka_local/` |
+| Spark Structured Streaming 3.5.9: lọc fraud, chuẩn hóa, quy đổi VNĐ → HDFS | Đã chạy thật (local[2]) | `deliverables/evidence/e2e_20261214/spark359_batches.jsonl` |
 | Tỷ giá: API → Web Scraping dự phòng → tỷ giá tĩnh | API đã chạy thật; nhánh dự phòng kiểm bằng unit test | `tests/unit/test_fx.py` |
 | HDFS (Hadoop 3.2.4 single node) + adapter WebHDFS | Đã chạy thật | `deliverables/evidence/hdfs_export_manifest.json` |
 | Thống kê merchant/ngày/tháng/năm + CSV cho Power BI | Đã chạy thật, đối soát khớp 100% | `deliverables/evidence/reconciliation.json` |
+| Airflow 3.4 (WSL) DAG `credit_card_daily_analytics` | Trigger tay thành công, chạy lại không đếm trùng, báo lỗi đúng khi HDFS hỏng. Scheduler qua nhiều ngày chưa kiểm chứng | `deliverables/evidence/airflow_wsl/`, [docs/modules/airflow.md](docs/modules/airflow.md) |
+| Power BI (PBIP) đọc CSV qua WebHDFS | Đã đối soát trên Power BI Desktop. Refresh trên Power BI Service chưa nghiệm thu | [powerbi/README.md](powerbi/README.md) |
 | Chế độ local không cần Kafka/Spark/HDFS | Đã chạy thật | `deliverables/evidence/local_run_*.json` |
-| Airflow DAG `credit_card_daily_analytics` | `airflow dags test` thành công trong Docker; lịch chạy nhiều ngày chưa kiểm chứng | `deliverables/evidence/airflow_dags_test.log` |
-| Power BI dashboard | **Chưa làm/chưa kiểm chứng** — chỉ có CSV và hướng dẫn | `docs/modules/powerbi.md` |
 
 Dataset: IBM synthetic credit card transactions (dữ liệu **tổng hợp**, Apache 2.0) — xem [data/DATASET_SOURCE.md](data/DATASET_SOURCE.md).
-Data contract: [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md). Cài đặt/chạy: [docs/setup.md](docs/setup.md).
-Báo cáo: `deliverables/report/`, slide: `deliverables/slides/`.
+Data contract: [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md). Báo cáo: `deliverables/report/`, slide: `deliverables/slides/`.
 
-Chạy nhanh (không cần hạ tầng):
+### Cài đặt và chạy
+
+Làm theo **[docs/setup.md](docs/setup.md)** (Kafka, Hadoop, Spark trên Windows; Airflow trong WSL). Tóm tắt:
 
 ```powershell
-python -m pip install -r requirements.txt
-python scripts/run_local_pipeline.py
-python -m pytest tests -q
+py -3.11 -m venv .venv; .\.venv\Scripts\python -m pip install -r requirements.txt
+powershell -ExecutionPolicy Bypass -File scripts\check_env.ps1        # kiểm tra môi trường, chỉ cách sửa
+powershell -ExecutionPolicy Bypass -File scripts\start_hdfs.ps1
+powershell -ExecutionPolicy Bypass -File scripts\start_kafka_local.ps1
+powershell -ExecutionPolicy Bypass -File scripts\run_spark_stream.ps1 --trigger-sec 10   # cửa sổ 1
+.\.venv\Scripts\python -m src.ingestion.producer --sink kafka                        # cửa sổ 2
 ```
+
+```bash
+# Trong WSL, tại thư mục repo
+bash scripts/airflow_wsl/setup_airflow.sh && bash scripts/airflow_wsl/start_airflow.sh
+```
+
+Chạy thử không cần hạ tầng: `.\.venv\Scripts\python scripts/run_local_pipeline.py`.
 
 ## 2. Kiến trúc dự kiến
 
@@ -44,7 +55,7 @@ flowchart LR
     Analytics --> Export[CSV Export]
     Export --> BI[Power BI]
     Airflow[Airflow] -. Daily scheduling .-> Analytics
-    Airflow -. Refresh mechanism TBD .-> BI
+    Airflow -. Refresh Power BI Service .-> BI
 ```
 
 Chi tiết: [docs/architecture.md](docs/architecture.md).
@@ -103,7 +114,7 @@ credit-card-streaming-analytics/
 | `src/storage/` | Chứa mã hoặc script thiết lập HDFS, tạo thư mục và quản lý đường dẫn lưu trữ. | TV3 |
 | `src/analytics/` | Tổng hợp số lượng và tổng giá trị giao dịch theo merchant, ngày, tháng, năm; chuẩn bị dữ liệu CSV và các phân tích mở rộng. | TV3 |
 | `airflow/` | Chứa thành phần điều phối quy trình xử lý định kỳ. | TV3 |
-| `airflow/dags/` | Chứa DAG lập lịch tổng hợp, xuất dữ liệu và phối hợp cập nhật Power BI hằng ngày. Cơ chế refresh sẽ được nhóm thống nhất. | TV3 |
+| `airflow/dags/` | Một DAG `credit_card_daily_analytics` chạy hằng ngày: tổng hợp, xuất CSV lên HDFS, đối soát, refresh Power BI. Chạy bằng Airflow 3 trong WSL qua `scripts/airflow_wsl/`. | TV3 |
 | `powerbi/` | Chứa dashboard `.pbix`, cấu hình hoặc tài liệu kết nối nguồn dữ liệu và mô tả KPI. | TV4 |
 | `scripts/` | Chứa các script hỗ trợ khởi động hạ tầng, tạo topic, chạy từng phân hệ và kiểm tra tích hợp khi được triển khai. | Cả nhóm, TV1 điều phối |
 | `tests/` | Chứa các kiểm thử tự động và kiểm thử tích hợp của dự án. | Cả nhóm |

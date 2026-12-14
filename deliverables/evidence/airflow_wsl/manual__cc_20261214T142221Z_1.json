@@ -1,0 +1,97 @@
+{
+  "run_id": "manual__cc_20261214T142221Z_1",
+  "dag_state": "success",
+  "storage": "/credit_card_analytics/exports",
+  "taken_at": "2026-12-14T14:22:40+00:00",
+  "last_refresh_marker": {
+    "run_id": "manual__cc_20261214T142221Z_1",
+    "logical_date": null,
+    "run_after": "2026-12-14T14:22:23.518686+00:00",
+    "written_at": "2026-12-14T14:22:34+00:00",
+    "kpi": {
+      "generated_at": "2026-12-14T14:22:32+00:00",
+      "storage_backend": "hdfs",
+      "valid_txn_count": 20,
+      "valid_amount_usd": 1655.29,
+      "valid_amount_vnd": 43162747,
+      "fraud_excluded_count": 0,
+      "fraud_amount_usd": 0.0,
+      "rejected_count": 0,
+      "merchant_count": 13,
+      "first_txn_date": "2002-09-01",
+      "last_txn_date": "2002-09-08",
+      "fx_rate": 26075.640095,
+      "fx_source": "api"
+    }
+  },
+  "files": {
+    "agg_by_city.csv": {
+      "rows": 4,
+      "sha256": "aa08f645432ad363ae4564feea7d6c3136130c4282606422d3c4083664c7de3a",
+      "txn_count": 20.0,
+      "total_amount_usd": 1655.29,
+      "total_amount_vnd": 43162747.0
+    },
+    "agg_by_day.csv": {
+      "rows": 8,
+      "sha256": "58afd41bb8cc07d9c64595eaf9eb6c71ea8f8573a4266e94341f86de6c028fb3",
+      "txn_count": 20.0,
+      "total_amount_usd": 1655.29,
+      "total_amount_vnd": 43162747.0
+    },
+    "agg_by_hour.csv": {
+      "rows": 7,
+      "sha256": "6cee54b82924eda1ada95ab4878168bde9170c6d07c79ba9be40ecc1cb741a33",
+      "txn_count": 20.0,
+      "total_amount_usd": 1655.29,
+      "total_amount_vnd": 43162747.0
+    },
+    "agg_by_merchant.csv": {
+      "rows": 13,
+      "sha256": "8dabbcaab64a2fa5bc6c5aada9d8ac2b4120dfc61f3333a720ac5a01f3b1339f",
+      "txn_count": 20.0,
+      "total_amount_usd": 1655.29,
+      "total_amount_vnd": 43162747.0
+    },
+    "agg_by_month.csv": {
+      "rows": 1,
+      "sha256": "82263ac8eb1f33711f838355c8e3e1ef5e2ec94ed78f3c369ba89a6a56e5c68d",
+      "txn_count": 20.0,
+      "total_amount_usd": 1655.29,
+      "total_amount_vnd": 43162747.0
+    },
+    "agg_by_year.csv": {
+      "rows": 1,
+      "sha256": "bffe68b58ee802626f379f35b887dea90c17ae9f1a48fe426d09265ff7f00dbc",
+      "txn_count": 20.0,
+      "total_amount_usd": 1655.29,
+      "total_amount_vnd": 43162747.0
+    },
+    "agg_merchant_by_month.csv": {
+      "rows": 13,
+      "sha256": "62bfa07df4228f085e025212fb072f76fc6930df03a489317aaa332739116643",
+      "txn_count": 20.0,
+      "total_amount_usd": 1655.29,
+      "total_amount_vnd": 43162747.0
+    },
+    "fraud_by_city.csv": {
+      "rows": 0,
+      "sha256": "b0f8dfde021e334a5c27dd0f1234870cf1e3fa06423426bf3b6653dcbe2a4b9e"
+    },
+    "kpi_summary.csv": {
+      "rows": 1,
+      "sha256": "0705a93681d40e9852ec0e062765a22d10e2c00d761fd6cbc6f3a3dc9a54b61e",
+      "valid_txn_count": 20.0,
+      "valid_amount_vnd": 43162747.0,
+      "fraud_excluded_count": 0.0
+    },
+    "transactions_fraud.csv": {
+      "rows": 0,
+      "sha256": "7225e56152c04462c984f550b5e747f45e198ee3b1de68b2a20a7df3b1facc82"
+    },
+    "transactions_valid.csv": {
+      "rows": 20,
+      "sha256": "ff99014e052d277c69b0b0584a241a10963f9c82d1a211bfe3a5a6d565a11f57"
+    }
+  }
+}

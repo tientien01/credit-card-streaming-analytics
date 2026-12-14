@@ -1,0 +1,265 @@
+{
+  "tested_at": "2026-12-12T06:46:11+00:00",
+  "bootstrap_servers": "localhost:9092",
+  "topic": "cc-sample20-20261212134453",
+  "csv": "data/samples/sample_20.csv",
+  "expected": 20,
+  "received": 20,
+  "interval_bounds_sec": [
+    1.0,
+    5.0
+  ],
+  "gap_tolerance_sec": 0.25,
+  "kafka_gap_min_sec": 1.417,
+  "kafka_gap_max_sec": 4.983,
+  "kafka_gap_mean_sec": 3.396,
+  "gaps_sec": [
+    4.629,
+    3.751,
+    4.083,
+    4.633,
+    2.051,
+    3.549,
+    4.632,
+    4.502,
+    3.299,
+    1.683,
+    2.651,
+    4.983,
+    1.417,
+    2.283,
+    4.817,
+    2.799,
+    1.836,
+    2.28,
+    4.65
+  ],
+  "gaps_out_of_bounds": [],
+  "field_mismatches": [],
+  "checks": {
+    "count_ok": true,
+    "order_ok": true,
+    "fields_ok": true,
+    "interval_ok": true,
+    "producer_errors_ok": true
+  },
+  "passed": true,
+  "producer_stats": {
+    "messages_sent": 20,
+    "elapsed_sec": 64.647,
+    "planned_wait_total_sec": 64.357,
+    "planned_wait_min_sec": 1.413,
+    "planned_wait_max_sec": 4.975,
+    "measured_gap_min_sec": 1.416,
+    "measured_gap_max_sec": 4.983,
+    "measured_gap_mean_sec": 3.402,
+    "sink": "kafka",
+    "topic": "cc-sample20-20261212134453",
+    "csv": "data/samples/sample_20.csv",
+    "min_interval": 1.0,
+    "max_interval": 5.0,
+    "kafka_send_errors": 0
+  },
+  "messages": [
+    {
+      "offset": 0,
+      "kafka_timestamp_ms": 1797057893591,
+      "key": "U0-C0-R000001",
+      "txn_id": "U0-C0-R000001",
+      "time": "06:21",
+      "amount": "$134.09",
+      "merchant_city": "La Verne",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 1,
+      "kafka_timestamp_ms": 1797057898220,
+      "key": "U0-C0-R000002",
+      "txn_id": "U0-C0-R000002",
+      "time": "06:42",
+      "amount": "$38.48",
+      "merchant_city": "Monterey Park",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 2,
+      "kafka_timestamp_ms": 1797057901971,
+      "key": "U0-C0-R000003",
+      "txn_id": "U0-C0-R000003",
+      "time": "06:22",
+      "amount": "$120.34",
+      "merchant_city": "Monterey Park",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 3,
+      "kafka_timestamp_ms": 1797057906054,
+      "key": "U0-C0-R000004",
+      "txn_id": "U0-C0-R000004",
+      "time": "17:45",
+      "amount": "$128.95",
+      "merchant_city": "Monterey Park",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 4,
+      "kafka_timestamp_ms": 1797057910687,
+      "key": "U0-C0-R000005",
+      "txn_id": "U0-C0-R000005",
+      "time": "06:23",
+      "amount": "$104.71",
+      "merchant_city": "La Verne",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 5,
+      "kafka_timestamp_ms": 1797057912738,
+      "key": "U0-C0-R000006",
+      "txn_id": "U0-C0-R000006",
+      "time": "13:53",
+      "amount": "$86.19",
+      "merchant_city": "Monterey Park",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 6,
+      "kafka_timestamp_ms": 1797057916287,
+      "key": "U0-C0-R000007",
+      "txn_id": "U0-C0-R000007",
+      "time": "05:51",
+      "amount": "$93.84",
+      "merchant_city": "Monterey Park",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 7,
+      "kafka_timestamp_ms": 1797057920919,
+      "key": "U0-C0-R000008",
+      "txn_id": "U0-C0-R000008",
+      "time": "06:09",
+      "amount": "$123.50",
+      "merchant_city": "Monterey Park",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 8,
+      "kafka_timestamp_ms": 1797057925421,
+      "key": "U0-C0-R000009",
+      "txn_id": "U0-C0-R000009",
+      "time": "06:14",
+      "amount": "$61.72",
+      "merchant_city": "Monterey Park",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 9,
+      "kafka_timestamp_ms": 1797057928720,
+      "key": "U0-C0-R000010",
+      "txn_id": "U0-C0-R000010",
+      "time": "09:35",
+      "amount": "$57.10",
+      "merchant_city": "La Verne",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 10,
+      "kafka_timestamp_ms": 1797057930403,
+      "key": "U0-C0-R000011",
+      "txn_id": "U0-C0-R000011",
+      "time": "20:18",
+      "amount": "$76.07",
+      "merchant_city": "La Verne",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 11,
+      "kafka_timestamp_ms": 1797057933054,
+      "key": "U0-C0-R000012",
+      "txn_id": "U0-C0-R000012",
+      "time": "20:41",
+      "amount": "$53.91",
+      "merchant_city": "ONLINE",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 12,
+      "kafka_timestamp_ms": 1797057938037,
+      "key": "U0-C0-R000013",
+      "txn_id": "U0-C0-R000013",
+      "time": "06:16",
+      "amount": "$110.37",
+      "merchant_city": "Mira Loma",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 13,
+      "kafka_timestamp_ms": 1797057939454,
+      "key": "U0-C0-R000014",
+      "txn_id": "U0-C0-R000014",
+      "time": "06:16",
+      "amount": "$117.05",
+      "merchant_city": "Monterey Park",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 14,
+      "kafka_timestamp_ms": 1797057941737,
+      "key": "U0-C0-R000015",
+      "txn_id": "U0-C0-R000015",
+      "time": "06:34",
+      "amount": "$45.30",
+      "merchant_city": "Monterey Park",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 15,
+      "kafka_timestamp_ms": 1797057946554,
+      "key": "U0-C0-R000016",
+      "txn_id": "U0-C0-R000016",
+      "time": "09:39",
+      "amount": "$29.34",
+      "merchant_city": "La Verne",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 16,
+      "kafka_timestamp_ms": 1797057949353,
+      "key": "U0-C0-R000017",
+      "txn_id": "U0-C0-R000017",
+      "time": "06:10",
+      "amount": "$147.45",
+      "merchant_city": "La Verne",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 17,
+      "kafka_timestamp_ms": 1797057951189,
+      "key": "U0-C0-R000018",
+      "txn_id": "U0-C0-R000018",
+      "time": "06:38",
+      "amount": "$27.75",
+      "merchant_city": "La Verne",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 18,
+      "kafka_timestamp_ms": 1797057953469,
+      "key": "U0-C0-R000019",
+      "txn_id": "U0-C0-R000019",
+      "time": "13:48",
+      "amount": "$76.57",
+      "merchant_city": "Monterey Park",
+      "is_fraud": "No"
+    },
+    {
+      "offset": 19,
+      "kafka_timestamp_ms": 1797057958119,
+      "key": "U0-C0-R000020",
+      "txn_id": "U0-C0-R000020",
+      "time": "22:01",
+      "amount": "$22.56",
+      "merchant_city": "Mira Loma",
+      "is_fraud": "No"
+    }
+  ]
+}

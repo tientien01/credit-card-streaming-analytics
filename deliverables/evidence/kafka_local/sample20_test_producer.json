@@ -1,0 +1,16 @@
+{
+  "messages_sent": 20,
+  "elapsed_sec": 64.647,
+  "planned_wait_total_sec": 64.357,
+  "planned_wait_min_sec": 1.413,
+  "planned_wait_max_sec": 4.975,
+  "measured_gap_min_sec": 1.416,
+  "measured_gap_max_sec": 4.983,
+  "measured_gap_mean_sec": 3.402,
+  "sink": "kafka",
+  "topic": "cc-sample20-20261212134453",
+  "csv": "data/samples/sample_20.csv",
+  "min_interval": 1.0,
+  "max_interval": 5.0,
+  "kafka_send_errors": 0
+}

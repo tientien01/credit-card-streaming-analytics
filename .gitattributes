@@ -1,0 +1,4 @@
+# Script bash chạy trong WSL: luôn giữ LF, nếu không bash báo lỗi $'\r'
+*.sh text eol=lf
+# Script PowerShell: CRLF cho Windows PowerShell 5.1
+*.ps1 text eol=crlf

@@ -53,7 +53,10 @@ def main(argv: list[str] | None = None) -> dict:
                         stream=sys.stdout)
     from pyspark.sql import SparkSession
 
-    os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
+    # Worker và driver phải cùng một Python: ghi đè PYSPARK_PYTHON toàn máy (bài lab hay đặt sang Python khác).
+    os.environ["PYSPARK_PYTHON"] = os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
+    # Dùng jar đi kèm PySpark cài bằng pip; SPARK_HOME trỏ bản Spark khác phiên bản gây lỗi JavaPackage.
+    os.environ.pop("SPARK_HOME", None)
     spark = (SparkSession.builder.appName("cc-analytics").master(os.environ.get("SPARK_MASTER", "local[2]"))
              .config("spark.sql.session.timeZone", "UTC")
              .config("spark.driver.host", os.environ.get("SPARK_DRIVER_HOST", "127.0.0.1"))

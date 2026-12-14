@@ -1,0 +1,9 @@
+﻿__consumer_offsets
+app-logs
+cc-full-replay
+cc-sample20-20261212134024
+cc-sample20-20261212134453
+cc-test-c4e8106d
+credit-card-transactions
+network-status
+user-events

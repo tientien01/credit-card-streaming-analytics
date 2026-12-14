@@ -39,3 +39,9 @@ Thumbs.db
 
 # Report build
 scripts/report/node_modules/
+
+# Tài liệu đề bài / phân công của nhóm: không commit
+*.xlsm
+*.xlsx
+TH #*.pdf
+Phân công*
