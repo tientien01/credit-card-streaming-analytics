@@ -102,6 +102,9 @@ bash scripts/airflow_wsl/trigger_dag.sh 2    # 2 lần liên tiếp + so sánh C
 **Kiểm tra:** 4 task `success`, `refresh_powerbi` là `skipped` khi chưa cấu hình Power BI Service.
 HDFS có 11 file CSV trong `/credit_card_analytics/exports`. Chi tiết: [modules/airflow.md](modules/airflow.md).
 
+**Chạy tự động lúc 00:00:** DAG có lịch `@daily` theo giờ Việt Nam. Muốn có lượt chạy tự động (loại `scheduled__`) thì
+HDFS và cửa sổ `start_airflow.sh` phải còn mở qua 00:00, máy không tắt hay ngủ. Airflow không chạy bù lượt đã lỡ (`catchup=False`).
+
 ## 7. Power BI
 
 Mở `powerbi/CreditCardAnalytics.pbip` bằng Power BI Desktop, đặt tham số `WebHdfsHost = http://127.0.0.1:9870`,
@@ -147,7 +150,8 @@ powershell -ExecutionPolicy Bypass -File scripts\run_spark_analytics.ps1   # b�
 | Producer: `Unable to bootstrap from localhost:9092` | Kafka chưa chạy hoặc đã tắt | Chạy lại bước 4, xem cửa sổ "Kafka broker" |
 | DAG `check_inputs` lỗi `Không có file processed/valid` | Chưa chạy bước 5 | Chạy Spark streaming trước, rồi trigger lại DAG |
 | DAG `check_inputs` lỗi `Connection refused` tới `:9870` | HDFS chưa bật, hoặc WSL không gọi được Windows | Bước 3. Nếu vẫn lỗi: thêm `networkingMode=mirrored` vào `%USERPROFILE%\.wslconfig`, `wsl --shutdown`, hoặc `export WIN_HOST=<IP Windows>` |
-| WSL báo `Failed to configure network (networkingMode Mirrored), falling back to networkingMode None` (mã `0x8007054f`), DAG không gọi được HDFS | Dịch vụ mạng ảo của Windows bị kẹt khi WSL khởi động lại | Khởi động lại Windows, bật lại HDFS (bước 3) rồi Airflow (bước 6). Kiểm tra trong WSL: `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9870/` phải ra `200` |
+| WSL báo `Failed to configure network (networkingMode Mirrored), falling back to networkingMode None` (mã `0x8007054f`), DAG không gọi được HDFS | Windows không dựng được mạng mirrored cho WSL (khởi động lại Windows thường không hết) | Chuyển WSL sang NAT: trong `%USERPROFILE%\.wslconfig` đổi thành `networkingMode=nat`, chạy `wsl --shutdown`, bật lại HDFS (bước 3) rồi Airflow (bước 6). `env.sh` tự dò HDFS qua IP gateway của WSL. Kiểm tra trong WSL: `curl -s -o /dev/null -w '%{http_code}' http://$(ip route show default \| awk '{print $3}'):9870/` phải ra `200` |
+| WSL báo `cmd.exe: cannot execute binary file: Exec format error`, `env.sh` in `HDFS_USER=` (rỗng) | WSL mất interop với Windows (hay gặp sau khi đổi chế độ mạng) nên không lấy được `%USERNAME%` | `export HDFS_USER=<user Windows>` trước khi chạy `start_airflow.sh` / `trigger_dag.sh` |
 | DAG lỗi quyền ghi HDFS | `HDFS_USER` khác user sở hữu thư mục | `export HDFS_USER=<user Windows>` trước khi chạy `start_airflow.sh` |
 | Không thấy DAG trên giao diện Airflow | Chưa chạy `setup_airflow.sh` hoặc DAG import lỗi | Chạy lại `setup_airflow.sh`, xem `airflow dags list-import-errors` |
 | `bash: $'\r': command not found` khi chạy `.sh` | File `.sh` bị đổi sang CRLF | Repo có `.gitattributes` giữ LF; nếu vẫn lỗi: `git rm --cached -r . && git reset --hard` |
