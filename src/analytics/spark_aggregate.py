@@ -11,6 +11,8 @@ import logging
 import os
 import sys
 
+import pandas as pd
+
 from src.common.config import load_config, resolve_path
 
 log = logging.getLogger("spark_aggregate")
@@ -67,7 +69,8 @@ def main(argv: list[str] | None = None) -> dict:
     for name, t in tables.items():
         t = t.cache()
         t.coalesce(1).write.mode("overwrite").option("header", "true").csv(f"{args.root}/exports_spark/{name}")
-        pdf = t.toPandas()
+        # Kết quả đã tổng hợp nhỏ. Spark 3.5.9 toPandas cần distutils, đã bị gỡ khỏi Python 3.12.
+        pdf = pd.DataFrame.from_records(t.collect(), columns=t.columns)
         pdf.to_csv(local_dir / f"{name}.csv", index=False, encoding="utf-8-sig")
         result["tables"][name] = {"rows": len(pdf), "txn_count_sum": int(pdf["txn_count"].sum()),
                                   "hdfs_path": f"{args.root}/exports_spark/{name}"}

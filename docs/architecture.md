@@ -12,8 +12,9 @@ flowchart LR
     HDFS --> SparkAgg[src/analytics/spark_aggregate.py]
     Analytics -->|exports/*.csv| HDFS
     Analytics --> Local[data/exports/*.csv]
-    Local --> BI[Power BI - chưa làm]
+    HDFS -->|WebHDFS - CSV trong exports| BI[Power BI]
     Airflow[Airflow DAG @daily] -.-> Analytics
+    Airflow -. refresh mô hình sau khi xuất CSV .-> BI
     Producer -. chế độ local .-> JSONL[data/stream/*.jsonl] -.-> LocalProc[local_processor.py]
     LocalProc -.-> Lake[(data/lake)]
 ```
@@ -25,7 +26,7 @@ flowchart LR
 - `src/storage/`: adapter Local/HDFS (WebHDFS), tạo layout HDFS.
 - `src/analytics/`: tổng hợp, xuất CSV Power BI, đối soát.
 - `airflow/dags/`: lập lịch hằng ngày.
-- `powerbi/`: dashboard (chưa có) — hướng dẫn ở `docs/modules/powerbi.md`.
+- `powerbi/`: báo cáo PBIP, mô hình đọc CSV qua WebHDFS và DAG refresh Power BI. [Tổng quan mô-đun](modules/powerbi.md)
 
 ## Data contract
 
@@ -35,4 +36,4 @@ Xem [contracts/DATA_CONTRACT.md](../contracts/DATA_CONTRACT.md) và [contracts/k
 |---|---|---|
 | Kafka → Spark | TV1, TV2 | Đã cài đặt v1.0.0, chờ nhóm duyệt |
 | Spark → HDFS | TV2, TV3 | Đã cài đặt v1.0.0, chờ nhóm duyệt |
-| Analytics → Power BI | TV3, TV4 | Đã cài đặt CSV; KPI/visual chờ TV4 |
+| Analytics → Power BI | TV3, TV4 | Đã đối soát dữ liệu và KPI trên Desktop. Refresh Airflow trên Service còn chờ nghiệm thu. |

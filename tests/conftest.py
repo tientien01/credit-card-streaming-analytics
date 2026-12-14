@@ -8,7 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-# PySpark 4.x cần Java 17+. Cho phép chỉ định riêng bằng SPARK_JAVA_HOME.
+# Chọn JVM cho Spark 3.5.9 bằng SPARK_JAVA_HOME nếu khác JAVA_HOME.
 os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
 os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
 if os.environ.get("SPARK_JAVA_HOME"):

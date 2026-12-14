@@ -1,0 +1,13 @@
+# Use from the repository root after docker-compose.yml.
+services:
+  airflow:
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/powerbi-dags
+      POWERBI_TENANT_ID: ${POWERBI_TENANT_ID:-}
+      POWERBI_CLIENT_ID: ${POWERBI_CLIENT_ID:-}
+      POWERBI_CLIENT_SECRET: ${POWERBI_CLIENT_SECRET:-}
+      POWERBI_WORKSPACE_ID: ${POWERBI_WORKSPACE_ID:-}
+      POWERBI_DATASET_ID: ${POWERBI_DATASET_ID:-}
+    volumes:
+      - ./airflow/dags/credit_card_daily.py:/opt/powerbi-dags/credit_card_daily.py:ro
+      - ./powerbi/credit_card_powerbi_daily.py:/opt/powerbi-dags/credit_card_powerbi_daily.py:ro

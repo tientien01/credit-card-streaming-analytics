@@ -20,7 +20,9 @@ from src.processing.fx import FxRateProvider
 
 log = logging.getLogger("spark_streaming")
 
-KAFKA_PACKAGE = "org.apache.spark:spark-sql-kafka-0-10_2.13:{version}"
+SPARK_VERSION = "3.5.9"
+KAFKA_PACKAGE = f"org.apache.spark:spark-sql-kafka-0-10_2.12:{SPARK_VERSION}"
+CORRUPT_RECORD = "_corrupt_record"
 INT_RE = r"^-?[0-9]+(\.0+)?$"
 TIME_RE = r"^([0-9]{1,2}):([0-9]{2})(:([0-9]{2}))?$"
 AMOUNT_RE = r"^\s*(-)?\s*\$?\s*(-)?\s*([0-9]+(\.[0-9]+)?)\s*$"
@@ -32,12 +34,21 @@ def message_schema():
     fields = [StructField("schema_version", StringType()), StructField("txn_id", StringType()),
               StructField("source_row", LongType())]
     fields += [StructField(f, StringType()) for f in SOURCE_TO_MESSAGE.values()]
-    fields += [StructField("produced_at", StringType()), StructField("_extra_fields", IntegerType())]
+    fields += [StructField("produced_at", StringType()), StructField("_extra_fields", IntegerType()),
+               StructField(CORRUPT_RECORD, StringType())]
     return StructType(fields)
 
 
+def parse_messages(raw_df):
+    """Giải mã cột raw, ghi lại bản ghi hỏng bên trong struct m."""
+    from pyspark.sql import functions as F
+
+    options = {"mode": "PERMISSIVE", "columnNameOfCorruptRecord": CORRUPT_RECORD, "allowSingleQuotes": "false"}
+    return raw_df.withColumn("m", F.from_json("raw", message_schema(), options))
+
+
 def normalize_df(parsed):
-    """parsed: DataFrame với cột `m` (struct message, null nếu JSON hỏng) và `raw` (chuỗi gốc).
+    """Nhận DataFrame đã giải mã nhưng vẫn giữ chuỗi gốc trong cột `raw`.
     Trả về DataFrame có cột status + các cột đã chuẩn hóa (chưa có tỷ giá)."""
     from pyspark.sql import functions as F
 
@@ -45,24 +56,29 @@ def normalize_df(parsed):
     blank = lambda c: F.coalesce(F.trim(m(c)), F.lit("")) == ""  # noqa: E731
     missing = F.concat_ws(",", *[F.when(blank(f), F.lit(f)) for f in REQUIRED_MESSAGE_FIELDS])
     bad_int = lambda c: ~F.trim(m(c)).rlike(INT_RE)  # noqa: E731
+
+    def integer(field):
+        # Schema Kafka chấp nhận chuỗi số nguyên như "0" và "0.0".
+        return F.expr(f"try_cast(try_cast(trim(m.{field}) AS DOUBLE) AS INT)")
+
+    user_id = integer("user")
+    card_id = integer("card")
     time_s = F.trim(m("time"))
     hh = F.regexp_extract(time_s, TIME_RE, 1)
     mi = F.regexp_extract(time_s, TIME_RE, 2)
     ss = F.when(F.regexp_extract(time_s, TIME_RE, 4) == "", "0").otherwise(F.regexp_extract(time_s, TIME_RE, 4))
-    ts_str = F.concat_ws(" ", F.concat_ws("-", F.trim(m("year")).try_cast("double").try_cast("int").try_cast("string"),
-                                          F.trim(m("month")).try_cast("double").try_cast("int").try_cast("string"),
-                                          F.trim(m("day")).try_cast("double").try_cast("int").try_cast("string")),
-                         F.concat_ws(":", hh, mi, ss))
+    date_str = F.concat_ws("-", *(integer(field).cast("string") for field in ("year", "month", "day")))
+    ts_str = F.concat_ws(" ", date_str, F.concat_ws(":", hh, mi, ss))
     ts = F.try_to_timestamp(ts_str, F.lit("y-M-d H:m:s"))
     amt = F.trim(m("amount"))
-    amt_num = F.regexp_extract(amt, AMOUNT_RE, 3)
+    amount_valid = amt.rlike(AMOUNT_RE)
+    amt_num = F.when(amount_valid, F.regexp_extract(amt, AMOUNT_RE, 3).cast("double"))
     amt_neg = (F.regexp_extract(amt, AMOUNT_RE, 1) != "") | (F.regexp_extract(amt, AMOUNT_RE, 2) != "")
     fraud_raw = F.lower(F.trim(m("is_fraud")))
     fraud_true = fraud_raw.isin("yes", "y", "true", "1")
     fraud_false = fraud_raw.isin("no", "n", "false", "0")
 
-    # from_json PERMISSIVE trả struct toàn NULL (không phải NULL) với JSON hỏng -> kiểm tra bằng try_parse_json
-    reason = (F.when(F.col("m").isNull() | F.try_parse_json(F.col("raw")).isNull(), F.lit("malformed_json"))
+    reason = (F.when(F.col("m").isNull() | m(CORRUPT_RECORD).isNotNull(), F.lit("malformed_json"))
               .when(F.coalesce(m("_extra_fields"), F.lit(0)) > 0, F.lit("column_count_mismatch"))
               .when(missing != "", F.concat(F.lit("missing_fields:"), missing))
               .when(bad_int("user"), F.lit("invalid_user"))
@@ -72,10 +88,10 @@ def normalize_df(parsed):
               .when(bad_int("day"), F.lit("invalid_day"))
               .when(~time_s.rlike(TIME_RE), F.lit("invalid_time"))
               .when(ts.isNull(), F.lit("invalid_datetime"))
-              .when(~amt.rlike(AMOUNT_RE), F.lit("invalid_amount"))
+              .when(~amount_valid, F.lit("invalid_amount"))
               .when(~(fraud_true | fraud_false), F.lit("invalid_fraud_flag")))
 
-    amount_usd = F.round(F.when(amt_neg, -amt_num.try_cast("double")).otherwise(amt_num.try_cast("double")), 2)
+    amount_usd = F.round(F.when(amt_neg, -amt_num).otherwise(amt_num), 2)
     zip_s = F.regexp_replace(F.trim(F.coalesce(m("zip"), F.lit(""))), r"\.0$", "")
     errors = F.trim(F.coalesce(m("errors"), F.lit("")))
     return parsed.select(
@@ -85,10 +101,9 @@ def normalize_df(parsed):
         reason.alias("reject_reason"),
         m("txn_id").alias("txn_id"),
         m("source_row").alias("source_row"),
-        F.trim(m("user")).try_cast("double").try_cast("int").alias("user_id"),
-        F.trim(m("card")).try_cast("double").try_cast("int").alias("card_id"),
-        F.concat_ws("-", F.trim(m("user")).try_cast("double").try_cast("int"),
-                    F.trim(m("card")).try_cast("double").try_cast("int")).alias("card_key"),
+        user_id.alias("user_id"),
+        card_id.alias("card_id"),
+        F.concat_ws("-", user_id, card_id).alias("card_key"),
         F.date_format(ts, "dd/MM/yyyy").alias("txn_date"),
         F.date_format(ts, "HH:mm:ss").alias("txn_time"),
         F.date_format(ts, "yyyy-MM-dd").alias("txn_date_iso"),
@@ -137,10 +152,13 @@ def build_batch_writer(output_root: str, layout: dict, fx: FxRateProvider, metri
                 (enriched.filter(F.col("status") == status).select(*PROCESSED_COLUMNS).coalesce(1)
                  .write.mode("append").options(**opts).csv(f"{output_root}/{layout[status]}"))
         if counts.get("rejected"):
+            # CSV mặc định cắt khoảng trắng đầu/cuối khi ghi; giữ nguyên raw_json để truy vết.
             (enriched.filter(F.col("status") == "rejected")
              .select("txn_id", "source_row", "reject_reason", F.col("raw").alias("raw_json"), "processed_at")
              .select(*REJECTED_COLUMNS).coalesce(1)
-             .write.mode("append").options(**opts).csv(f"{output_root}/{layout['rejected']}"))
+             .write.mode("append").options(**opts)
+             .option("ignoreLeadingWhiteSpace", "false").option("ignoreTrailingWhiteSpace", "false")
+             .csv(f"{output_root}/{layout['rejected']}"))
         n_dedup = sum(counts.values())
         totals["input"] += n_in
         totals["duplicate_in_batch"] += n_in - n_dedup
@@ -160,12 +178,15 @@ def build_batch_writer(output_root: str, layout: dict, fx: FxRateProvider, metri
     return write_batch, totals
 
 
-KAFKA_JAR_PREFIXES = ("org.apache.spark_spark-sql-kafka-0-10", "org.apache.spark_spark-token-provider-kafka-0-10",
-                      "org.apache.kafka_kafka-clients", "org.apache.commons_commons-pool2",
-                      "org.scala-lang.modules_scala-parallel-collections")
+KAFKA_JAR_NAMES = (
+    f"org.apache.spark_spark-sql-kafka-0-10_2.12-{SPARK_VERSION}.jar",
+    f"org.apache.spark_spark-token-provider-kafka-0-10_2.12-{SPARK_VERSION}.jar",
+    "org.apache.kafka_kafka-clients-3.4.1.jar",
+    "org.apache.commons_commons-pool2-2.11.1.jar",
+)
 
 
-def find_local_kafka_jars(version: str) -> list[str] | None:
+def find_local_kafka_jars() -> list[str] | None:
     """Tìm jar connector Kafka trong cache Ivy (đã tải ở lần chạy trước) hoặc SPARK_KAFKA_JARS_DIR.
 
     Đưa jar thẳng vào classpath driver thay vì spark.jars.packages: ở local mode trên Windows, executor tải jar
@@ -173,20 +194,10 @@ def find_local_kafka_jars(version: str) -> list[str] | None:
     from pathlib import Path
 
     dirs = [os.environ.get("SPARK_KAFKA_JARS_DIR")] + [str(p / "jars") for p in Path.home().glob(".ivy2*")]
-    for d in filter(None, dirs):
-        p = Path(d)
-        if not p.is_dir():
-            continue
-        found = []
-        for prefix in KAFKA_JAR_PREFIXES:
-            cands = sorted(p.glob(f"{prefix}*.jar"))
-            if prefix.startswith("org.apache.spark_"):
-                cands = [c for c in cands if c.name.endswith(f"-{version}.jar")]
-            if not cands:
-                break
-            found.append(str(cands[-1]))
-        else:
-            return found
+    for directory in filter(None, dirs):
+        jars = [Path(directory) / name for name in KAFKA_JAR_NAMES]
+        if all(jar.is_file() for jar in jars):
+            return [str(jar.resolve()) for jar in jars]
     return None
 
 
@@ -194,16 +205,19 @@ def build_spark(app_name: str = "cc-streaming"):
     from pyspark.sql import SparkSession
     import pyspark
 
+    if pyspark.__version__ != SPARK_VERSION:
+        raise RuntimeError(f"Job Kafka cần PySpark {SPARK_VERSION}, hiện đang nạp {pyspark.__version__}.")
+
     os.environ.setdefault("PYSPARK_PYTHON", sys.executable)  # tránh alias "python" của Windows Store
     builder = SparkSession.builder.appName(app_name).master(os.environ.get("SPARK_MASTER", "local[2]"))
-    jars = None if os.environ.get("SPARK_USE_PACKAGES") == "1" else find_local_kafka_jars(pyspark.__version__)
+    jars = None if os.environ.get("SPARK_USE_PACKAGES") == "1" else find_local_kafka_jars()
     if jars:
         log.info("Dùng jar Kafka connector local: %s", [os.path.basename(j) for j in jars])
         builder = builder.config("spark.driver.extraClassPath", os.pathsep.join(jars))
     else:
         log.info("Tải Kafka connector qua spark.jars.packages")
-        builder = builder.config("spark.jars.packages", KAFKA_PACKAGE.format(version=pyspark.__version__))
-    return (builder
+        builder = builder.config("spark.jars.packages", KAFKA_PACKAGE)
+    spark = (builder
             .config("spark.sql.shuffle.partitions", "4")
             # Dùng IP loopback thay vì hostname máy: trên máy dev hostname (*.mshome.net) phân giải chậm/treo,
             # làm driver kẹt khi tải jar Kafka connector qua file server nội bộ.
@@ -211,6 +225,11 @@ def build_spark(app_name: str = "cc-streaming"):
             .config("spark.driver.bindAddress", os.environ.get("SPARK_DRIVER_BIND", "127.0.0.1"))
             .config("spark.sql.session.timeZone", "UTC")
             .getOrCreate())
+    if spark.version != SPARK_VERSION:
+        actual_version = spark.version
+        spark.stop()
+        raise RuntimeError(f"JVM đang chạy Spark {actual_version}, cần {SPARK_VERSION}. Kiểm tra SPARK_HOME.")
+    return spark
 
 
 def main(argv: list[str] | None = None) -> dict:
@@ -246,8 +265,7 @@ def main(argv: list[str] | None = None) -> dict:
            .option("maxOffsetsPerTrigger", args.max_offsets_per_trigger)
            .option("failOnDataLoss", "false")
            .load())
-    parsed = (raw.select(F.col("value").cast("string").alias("raw"))
-              .withColumn("m", F.from_json("raw", message_schema(), {"mode": "PERMISSIVE"})))
+    parsed = parse_messages(raw.select(F.col("value").cast("string").alias("raw")))
     normalized = normalize_df(parsed)
 
     fx = FxRateProvider(cfg["fx"])
