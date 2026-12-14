@@ -138,6 +138,7 @@ powershell -ExecutionPolicy Bypass -File scripts\run_spark_analytics.ps1   # b�
 
 | Hiện tượng | Nguyên nhân | Cách xử lý |
 |---|---|---|
+| `No module named pip` khi chạy `.\.venv\Scripts\python -m pip ...` | `.venv` được tạo bằng `uv` (không kèm pip) | `uv pip install -p .venv\Scripts\python.exe -r requirements.txt`. Đừng gõ `pip` trơn: lệnh đó cài vào Python hệ thống (vd. 3.13), pandas 2.2.2 phải tự biên dịch và báo `Could not parse vswhere.exe output` |
 | `check_env.ps1` báo `PySpark 4.2.0, dự án cần 3.5.9` | venv cài theo `requirements.txt` cũ | `.\.venv\Scripts\python -m pip install -r requirements.txt` |
 | Spark: `Python worker exited unexpectedly` / `Connection reset` | Biến `PYSPARK_PYTHON` toàn máy (do bài lab đặt) trỏ tới Python khác venv | Đã xử lý: code ghi đè `PYSPARK_PYTHON` bằng Python đang chạy |
 | Spark: `'JavaPackage' object is not callable` | `SPARK_HOME` trỏ tới bản Spark khác phiên bản PySpark | Đã xử lý: script và code bỏ `SPARK_HOME`, dùng jar đi kèm PySpark |
