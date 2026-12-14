@@ -9,8 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 # Chọn JVM cho Spark 3.5.9 bằng SPARK_JAVA_HOME nếu khác JAVA_HOME.
-os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
-os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
+# Ghi đè PYSPARK_PYTHON toàn máy: worker và driver phải cùng một Python.
+os.environ["PYSPARK_PYTHON"] = os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
+# Dùng jar đi kèm PySpark cài bằng pip, tránh SPARK_HOME trỏ bản Spark khác phiên bản.
+os.environ.pop("SPARK_HOME", None)
 if os.environ.get("SPARK_JAVA_HOME"):
     os.environ["JAVA_HOME"] = os.environ["SPARK_JAVA_HOME"]
 

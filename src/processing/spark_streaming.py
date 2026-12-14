@@ -208,7 +208,10 @@ def build_spark(app_name: str = "cc-streaming"):
     if pyspark.__version__ != SPARK_VERSION:
         raise RuntimeError(f"Job Kafka cần PySpark {SPARK_VERSION}, hiện đang nạp {pyspark.__version__}.")
 
-    os.environ.setdefault("PYSPARK_PYTHON", sys.executable)  # tránh alias "python" của Windows Store
+    # Worker và driver phải cùng một Python: ghi đè PYSPARK_PYTHON toàn máy (bài lab hay đặt sang Python khác).
+    os.environ["PYSPARK_PYTHON"] = os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
+    # Dùng jar đi kèm PySpark cài bằng pip; SPARK_HOME trỏ bản Spark khác phiên bản gây lỗi JavaPackage.
+    os.environ.pop("SPARK_HOME", None)
     builder = SparkSession.builder.appName(app_name).master(os.environ.get("SPARK_MASTER", "local[2]"))
     jars = None if os.environ.get("SPARK_USE_PACKAGES") == "1" else find_local_kafka_jars()
     if jars:

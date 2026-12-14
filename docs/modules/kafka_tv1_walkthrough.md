@@ -82,7 +82,7 @@ sequenceDiagram
         S-->>U: "Kafka đã chạy sẵn"
     else chưa mở
         S->>S: có logs/meta.properties? nếu không → kafka-storage format
-        S->>W: Start-Process cmd /k kafka-server-start.bat ... --override log.retention.ms=-1
+        S->>W: Start-Process cmd /k kafka-server-start.bat ... --override log.retention.ms=-1 --override log.cleaner.enable=false
         W->>J: kafka-run-class.bat → java ... kafka.Kafka config\server.properties
         J->>J: nạp metadata KRaft, mở 9093 (controller) rồi 9092 (broker)
         loop tối đa 60 lần × 2 s
@@ -98,7 +98,7 @@ sequenceDiagram
 
 | | Nội dung |
 |---|---|
-| **Input** | Biến môi trường (tùy chọn) `KAFKA_HOME` (mặc định `C:\Kafka\kafka_2.13-4.3.1`), `KAFKA_JAVA_HOME` hoặc `JAVA_HOME` (JDK 17+); tham số `-Topic` (mặc định `credit-card-transactions`), `-Partitions` (mặc định 1); file `%KAFKA_HOME%\config\server.properties` |
+| **Input** | Biến môi trường (tùy chọn) `KAFKA_HOME` (mặc định: `env.ps1` tự tìm `C:\Kafka\kafka_*`, `C:\kafka\kafka_*`, `C:\kafka_*`), `KAFKA_JAVA_HOME` hoặc `JAVA_HOME` (JDK 17+); tham số `-Topic` (mặc định `credit-card-transactions`), `-Partitions` (mặc định 1); file `%KAFKA_HOME%\config\server.properties` (Kafka 4.x) hoặc `config\kraft\server.properties` (Kafka 3.x) |
 | **Output** | Một cửa sổ cmd tên **"Kafka broker"** đang chạy JVM Kafka; cổng **9092** (client) và **9093** (controller) mở; topic tồn tại; màn hình in mô tả topic |
 | **Tác dụng phụ** | Lần đầu tiên có thể format thư mục `log.dirs`. Không sửa `server.properties` |
 
@@ -115,6 +115,7 @@ Lần đầu dùng, thư mục `log.dirs` phải được **format** (`kafka-sto
 
 - **Kiểm tra cổng bằng TCP** (`Test-KafkaUp` mở socket tới 127.0.0.1:9092), không dùng `kafka-topics --list`. Lý do: `.bat` trả mã 0 kể cả khi không có broker, nên dựa vào mã thoát sẽ báo sai là Kafka đang chạy.
 - **`--override log.retention.ms=-1`**: tắt việc xóa segment quá hạn, chỉ trong phiên chạy này. Nếu thiếu, khoảng 20 giây sau khi khởi động broker sẽ tự tắt (mục 8, lỗi 4).
+- **`--override log.cleaner.enable=false`** (thêm 14/12/2026): tắt bộ nén log của `__consumer_offsets`. Khi topic này đã tích đủ dữ liệu, bộ nén cũng đổi tên file segment và gây đúng lỗi trên, broker tắt sau vài phút (mục 8, lỗi 4).
 - **`KAFKA_LOG4J_OPTS`** chỉ tới `config/log4j2.yaml` cho broker và `config/tools-log4j2.yaml` cho các lệnh tool, viết đường dẫn bằng `/`. Đường dẫn mặc định dùng `\` nên log4j không đọc được.
 - **`cmd /k` với đường dẫn tương đối** (thư mục làm việc = KAFKA_HOME): tránh việc cmd bỏ mất dấu ngoặc kép.
 - Dòng `DEPRECATED: A Log4j 1.x configuration file has been detected` là cảnh báo do chính `.bat` của Kafka in ra (một lệnh `findstr` nhận nhầm). Có thể bỏ qua.
@@ -460,7 +461,7 @@ Header + 20 dòng đầu của file gốc, giữ nguyên định dạng. Có 3 t
 | 1 | `'ons' is not recognized as an internal or external command` lặp lại nhiều lần | File `.bat` có xuống dòng kiểu Unix (LF) | Đã đổi 36 file sang CRLF; bản gốc ở `bin\windows_backup_LF` |
 | 2 | `main ERROR Reconfiguration failed: No configuration found` | Đường dẫn log4j2 dùng `\` | Script đặt `KAFKA_LOG4J_OPTS` với `file:///C:/...` |
 | 3 | Cửa sổ cmd mở nhưng không có tiến trình Java | `cmd /k` bỏ dấu ngoặc kép | Script dùng đường dẫn tương đối |
-| 4 | ~20 s sau khi khởi động, broker tắt: `ERROR Shutdown broker because all log dirs in ... have failed`, trước đó là `Error while deleting segments` | Retention xóa segment quá hạn (topic Lab 3), Windows không cho đổi tên/xóa file đang mở (KAFKA-1194) | `--override log.retention.ms=-1` |
+| 4 | ~20 s sau khi khởi động, broker tắt: `ERROR Shutdown broker because all log dirs in ... have failed`, trước đó là `Error while deleting segments` | Retention xóa segment quá hạn (topic Lab 3), Windows không cho đổi tên/xóa file đang mở (KAFKA-1194) | `--override log.retention.ms=-1`; với lỗi tương tự từ bộ nén `__consumer_offsets` (`Failed to clean up log`): `--override log.cleaner.enable=false` |
 | 5 | Broker tắt ngay sau khi xóa topic; lần khởi động sau: `AccessDeniedException ... -stray` | Cùng lỗi KAFKA-1194 | Không xóa topic trên Windows. Nếu lỡ xóa: dừng broker, xóa tay thư mục `logs\<topic>-<partition>`, khởi động lại |
 
 Cách tra nhanh khi Kafka "tự chết": mở `C:\Kafka\kafka_2.13-4.3.1\logs\server.log`, tìm `ERROR` và `Shutdown broker`.
