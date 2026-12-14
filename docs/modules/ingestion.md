@@ -15,3 +15,5 @@ python -m src.ingestion.producer --sink jsonl --output data/stream/messages.json
 Thống kê trả về: số message, thời gian, tổng/min/max khoảng nghỉ đã lên kế hoạch (`planned_wait_*`) và khoảng cách đo thực tế giữa hai lần gửi (`measured_gap_*`, gồm cả độ trễ gửi).
 
 Kiểm thử: `tests/unit/test_ingestion.py`, `tests/integration/test_services.py::test_kafka_produce_consume`.
+
+Giải thích chi tiết theo flow (khởi động Kafka, producer, phía đọc Spark, kiểm thử): [kafka_tv1_walkthrough.md](kafka_tv1_walkthrough.md).
