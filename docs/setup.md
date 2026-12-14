@@ -17,7 +17,7 @@ Dự án dùng PySpark 3.5.9, Spark 3.5.9 bản Scala 2.12 và connector `org.ap
 | Hadoop | 3.2.4 (`C:\Hadoop`, NameNode 9000, WebHDFS 9870, single node) | đã chạy |
 | Airflow | `apache/airflow:2.10.5-python3.10` (Docker, standalone) | xem docs/modules/airflow.md |
 | Docker | Docker Desktop, engine 29.6.1 | đã chạy |
-| Power BI | — | **chưa kiểm chứng** (không có Power BI Desktop trong môi trường chạy prototype) |
+| Power BI Desktop | Project PBIP | Đã kiểm chứng đọc CSV qua WebHDFS và đối soát trên Desktop. [Hướng dẫn sử dụng](modules/powerbi-user-guide.md) |
 
 Máy của từng thành viên có thể khác; chỉnh đường dẫn trong `scripts/env.ps1` và `.env`.
 
