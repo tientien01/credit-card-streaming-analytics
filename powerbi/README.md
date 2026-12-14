@@ -32,13 +32,9 @@ Hai chỉ số chính chỉ dùng giao dịch trong `transactions_valid.csv`. Ti
    | `POWERBI_WORKSPACE_ID` | ID workspace đã publish |
    | `POWERBI_DATASET_ID` | ID semantic model đã publish |
 
-3. Từ thư mục gốc repo, dùng cấu hình Compose bên dưới. Đặt `STORAGE_BACKEND=hdfs` và `HDFS_USER` như khi chạy Airflow hiện có. Cấu hình bổ sung mount cả hai DAG từ file nguồn hiện tại.
+3. Đặt 5 biến trên trong môi trường chạy Airflow (WSL) trước khi khởi động, ví dụ `export POWERBI_TENANT_ID=...` rồi `bash scripts/airflow_wsl/start_airflow.sh`. Đặt `STORAGE_BACKEND=hdfs` và `HDFS_USER` như khi chạy Airflow (script đã đặt sẵn). [Hướng dẫn Airflow](../docs/modules/airflow.md)
 
-   ```powershell
-   docker compose -f docker-compose.yml -f powerbi/compose.refresh.yml --profile airflow up -d airflow
-   ```
-
-4. Bật cả `credit_card_daily_analytics` lẫn `credit_card_powerbi_daily` trong Airflow. Hai DAG có cùng lịch `@daily` và dùng cùng logical date. DAG Power BI chờ task `mark_powerbi_refresh` của đúng kỳ thành công rồi mới gọi API. Task refresh chỉ báo thành công khi lịch sử Power BI trả về `Completed` cho đúng request ID. Với demo thủ công, chạy lại task của một kỳ đã lên lịch và đã xuất CSV thành công, hoặc chạy `python powerbi/credit_card_powerbi_daily.py` sau khi nguồn đã sẵn sàng để thử riêng phần API.
+4. Bật DAG `credit_card_daily_analytics`. Task cuối `refresh_powerbi` chỉ chạy sau khi CSV đã xuất và đối soát thành công trong cùng lần chạy, rồi gửi yêu cầu refresh và chỉ báo thành công khi lịch sử Power BI trả về `Completed` cho đúng request ID. Nếu thiếu một trong 5 biến, task được đánh dấu `skipped` và DAG vẫn thành công; khi đó mở Power BI Desktop và bấm **Refresh**. Muốn thử riêng phần API: `python -m src.analytics.powerbi_refresh`.
 
 Tham khảo [định dạng dự án Power BI](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report), [Web.Contents](https://learn.microsoft.com/en-us/powerquery-m/web-contents), [API refresh](https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/refresh-dataset-in-group) và [lịch sử refresh](https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/getrefreshhistoryingroup).
 

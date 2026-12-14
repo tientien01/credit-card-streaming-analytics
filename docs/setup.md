@@ -1,125 +1,160 @@
-# Thiết lập môi trường
+# Cài đặt và chạy dự án (Windows + WSL)
 
-## Spark 3.5.9
+Làm đúng thứ tự từ bước 1 đến bước 8. Mỗi bước có dòng **Kiểm tra** để biết đã đúng chưa trước khi sang bước sau.
+Toàn bộ luồng đã chạy thật ngày 14/12/2026 trên Windows 11 với các phiên bản ở bảng dưới
+(minh chứng: `deliverables/evidence/e2e_20261214/`, `deliverables/evidence/airflow_wsl/`).
 
-Dự án dùng PySpark 3.5.9, Spark 3.5.9 bản Scala 2.12 và connector `org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.9`. Tạo môi trường Python riêng để cài các phiên bản trong `requirements.txt`. Kafka và HDFS có thể chạy trực tiếp trên Windows. [Tài liệu Kafka connector của Apache Spark 3.5.9](https://spark.apache.org/docs/3.5.9/structured-streaming-kafka-integration.html)
+## 0. Cần cài sẵn (theo các bài lab)
 
-## Môi trường của lần chạy Spark 4.2.0 ngày 27/11/2026
-
-| Thành phần | Phiên bản | Trạng thái |
+| Thành phần | Phiên bản đã kiểm chứng | Ghi chú |
 |---|---|---|
-| OS | Windows 11 Home 10.0.26200 | đã chạy |
-| Python | 3.10.1 | đã chạy |
-| Java cho Spark | Temurin OpenJDK 17.0.20.1 | đã chạy |
-| Java cho Hadoop | JDK 8 (`C:\Java\jdk8`) | đã chạy |
-| Kafka | `apache/kafka:3.9.1` (Docker, KRaft 1 node) | đã chạy |
-| Spark / PySpark | 4.2.0, connector `spark-sql-kafka-0-10_2.13:4.2.0` (tải từ Maven khi chạy lần đầu) | đã chạy (local[2]) |
-| Hadoop | 3.2.4 (`C:\Hadoop`, NameNode 9000, WebHDFS 9870, single node) | đã chạy |
-| Airflow | `apache/airflow:2.10.5-python3.10` (Docker, standalone) | xem docs/modules/airflow.md |
-| Docker | Docker Desktop, engine 29.6.1 | đã chạy |
-| Power BI Desktop | Project PBIP | Đã kiểm chứng đọc CSV qua WebHDFS và đối soát trên Desktop. [Hướng dẫn sử dụng](modules/powerbi-user-guide.md) |
+| Python (Windows) | 3.10 | 3.11 cũng được. PySpark 3.5.9 chưa hỗ trợ chính thức 3.12 trở lên |
+| JDK cho Spark và Kafka | Temurin 17 (`JAVA_HOME`) | Kafka 4.x bắt buộc JDK 17+ |
+| JDK cho Hadoop | Temurin 8 | `env.ps1` tự tìm JDK 8 ở `C:\Java\jdk8`, `C:\Java\jdk-1.8*`, `C:\Program Files\Eclipse Adoptium\jdk-8*`, `C:\Program Files\Java\jdk1.8*` |
+| Kafka | 4.3.1 (`C:\Kafka\kafka_2.13-4.3.1`) | Kafka 3.x KRaft cũng chạy được. Tự tìm ở `C:\Kafka\kafka_*`, `C:\kafka\kafka_*`, `C:\kafka_*` |
+| Hadoop | 3.2.4 (`C:\hadoop\hadoop-3.2.4`) có `winutils.exe`, `hadoop.dll` | NameNode `hdfs://localhost:9000`, WebHDFS `9870`. Tự tìm ở `C:\Hadoop`, `C:\hadoop\hadoop-*` |
+| Spark | PySpark 3.5.9 cài bằng pip | Không cần cài Spark riêng. Lần chạy đầu tải connector Kafka từ Maven (cần Internet) |
+| WSL2 + Ubuntu 22.04 | Airflow 3.4.0 trong venv `~/airflow_env`, thư mục `~/airflow` | Cài theo lab Airflow |
+| Power BI Desktop | Project PBIP | Xem [powerbi/README.md](../powerbi/README.md) |
 
-Máy của từng thành viên có thể khác; chỉnh đường dẫn trong `scripts/env.ps1` và `.env`.
+Đường dẫn khác các giá trị trên thì đặt biến trước khi chạy script: `$env:KAFKA_HOME`, `$env:HADOOP_HOME`,
+`$env:HADOOP_JAVA_HOME`, `$env:SPARK_JAVA_HOME`, `$env:KAFKA_JAVA_HOME`. Trong WSL: `AIRFLOW_VENV`, `AIRFLOW_HOME`.
 
-## Cài đặt
+## 1. Lấy code, tạo môi trường Python, tải dữ liệu (PowerShell tại thư mục gốc repo)
 
 ```powershell
-python -m venv .venv\spark359
-$env:Path = "$PWD\.venv\spark359\Scripts;$env:Path"
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env          # chỉnh nếu cần; không commit .env
-# Tải dataset (xem data/DATASET_SOURCE.md để kiểm tra SHA-256)
+git clone https://github.com/tientien01/credit-card-streaming-analytics.git
+cd credit-card-streaming-analytics
+py -3.10 -m venv .venv                 # hoặc: python -m venv .venv (Python 3.10/3.11)
+.\.venv\Scripts\python -m pip install -r requirements.txt
+Copy-Item .env.example .env            # không commit .env
 curl.exe -L -o data/raw/User0_credit_card_transactions.csv "https://drive.google.com/uc?export=download&id=1H568_bffz3xeoKr91ubaQEl6cbhJ7xxQ"
+```
+
+Các script `.ps1` tự dùng `.venv`. Muốn gõ lệnh `python ...` trực tiếp thì kích hoạt venv trước: `.\.venv\Scripts\Activate.ps1`.
+Nguồn và SHA-256 của dataset: [data/DATASET_SOURCE.md](../data/DATASET_SOURCE.md). Chưa có dataset vẫn chạy thử được với `data/samples/sample_20.csv`.
+
+## 2. Kiểm tra môi trường
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\check_env.ps1
+```
+
+**Kiểm tra:** không còn dòng `[THIẾU]`. Các dòng `[CẢNH BÁO] ... chưa chạy` là bình thường trước bước 3.
+
+## 3. Bật HDFS
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start_hdfs.ps1
+```
+
+Script bật NameNode, DataNode (không format), chờ thoát safe mode rồi tạo thư mục `/credit_card_analytics/{processed/valid,processed/fraud,processed/rejected,exports}`.
+**Kiểm tra:** cuối output có `"write_read_roundtrip": true`. Giao diện HDFS: http://localhost:9870
+
+## 4. Bật Kafka
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start_kafka_local.ps1
+```
+
+Broker chạy trong một cửa sổ cmd riêng (đóng cửa sổ là tắt Kafka). Script tạo topic `credit-card-transactions`.
+**Kiểm tra:** output in `Topic: credit-card-transactions ... Leader: 1`.
+
+## 5. Phát giao dịch và xử lý bằng Spark Streaming
+
+Mở 2 cửa sổ PowerShell tại thư mục gốc repo, kích hoạt venv ở cả hai (`.\.venv\Scripts\Activate.ps1`).
+
+```powershell
+# Cửa sổ 1: Spark Structured Streaming chạy liên tục, Kafka -> lọc fraud, quy đổi VNĐ -> HDFS
+powershell -ExecutionPolicy Bypass -File scripts\run_spark_stream.ps1 --trigger-sec 10
+
+# Cửa sổ 2: producer gửi một giao dịch mỗi 1–5 giây
+python -m src.ingestion.producer --sink kafka                                      # toàn bộ file (~17 giờ)
+python -m src.ingestion.producer --sink kafka --csv data/samples/sample_20.csv     # thử nhanh 20 dòng
+```
+
+Không muốn chờ: phát lại nhanh rồi xử lý một lần.
+
+```powershell
+python -m src.ingestion.producer --sink kafka --min-interval 0 --max-interval 0
+powershell -ExecutionPolicy Bypass -File scripts\run_spark_stream.ps1 --available-now
+```
+
+**Kiểm tra:** log Spark in `micro-batch {'batch_id': ..., 'valid': ...}` và HDFS có file trong `/credit_card_analytics/processed/valid`.
+
+## 6. Airflow trong WSL: tổng hợp và xuất CSV mỗi ngày
+
+Mở terminal WSL (Ubuntu) tại thư mục repo, ví dụ `cd /mnt/d/.../credit-card-streaming-analytics`.
+
+```bash
+bash scripts/airflow_wsl/setup_airflow.sh    # chạy MỘT LẦN: cài pandas vào ~/airflow_env, gắn DAG vào ~/airflow/dags
+bash scripts/airflow_wsl/start_airflow.sh    # giữ terminal này mở; giao diện http://localhost:8080
+```
+
+Đăng nhập bằng tài khoản Airflow 3 in ra trong log lúc khởi động. Bật DAG `credit_card_daily_analytics`, bấm **Trigger**.
+Hoặc trigger bằng lệnh ở một terminal WSL khác:
+
+```bash
+bash scripts/airflow_wsl/trigger_dag.sh      # 1 lần
+bash scripts/airflow_wsl/trigger_dag.sh 2    # 2 lần liên tiếp + so sánh CSV: kiểm tra không đếm trùng
+```
+
+**Kiểm tra:** 4 task `success`, `refresh_powerbi` là `skipped` khi chưa cấu hình Power BI Service.
+HDFS có 11 file CSV trong `/credit_card_analytics/exports`. Chi tiết: [modules/airflow.md](modules/airflow.md).
+
+## 7. Power BI
+
+Mở `powerbi/CreditCardAnalytics.pbip` bằng Power BI Desktop, đặt tham số `WebHdfsHost = http://127.0.0.1:9870`,
+`WebHdfsUser` = user Windows của bạn, rồi **Refresh**. Chi tiết: [powerbi/README.md](../powerbi/README.md).
+
+## 8. Kiểm thử tự động
+
+```powershell
+.\.venv\Scripts\python -m pytest tests -q -ra   # test Kafka/WebHDFS tự bỏ qua nếu dịch vụ chưa chạy
 ```
 
 ## Chạy nhanh chế độ LOCAL (không cần Kafka/Spark/HDFS)
 
 ```powershell
-$env:PYTHONIOENCODING='utf-8'
-python scripts/run_local_pipeline.py                                   # toàn bộ dataset, phát lại không nghỉ
-python scripts/run_local_pipeline.py --min-interval 1 --max-interval 5 --max-records 10   # đúng nhịp 1–5 giây
+.\.venv\Scripts\python scripts/run_local_pipeline.py
 ```
+
 Kết quả: `data/lake/run_<id>/processed/...`, CSV Power BI ở `data/exports/`, số liệu ở `deliverables/evidence/local_run_<id>.json`.
 
-## Chạy đầy đủ Kafka → Spark → HDFS → Analytics
+## Phương án phụ bằng Docker
+
+Không dùng khi đã làm theo các bước trên. Giữ lại cho máy không cài được Kafka/Airflow:
+`scripts\start_kafka.ps1` (Kafka trong Docker) và `docker compose --profile airflow up -d airflow` (Airflow 2.10 trong Docker,
+cần `$env:HDFS_USER = $env:USERNAME`).
+
+## Tổng hợp bằng PySpark và đối soát
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\start_hdfs.ps1      # khởi động HDFS (không format) + tạo thư mục
-powershell -ExecutionPolicy Bypass -File scripts\start_kafka.ps1     # Docker Kafka + tạo topic
-
-# Cửa sổ 1: Spark Structured Streaming chạy liên tục
-powershell -ExecutionPolicy Bypass -File scripts\run_spark_stream.ps1 --trigger-sec 10
-# Cửa sổ 2: producer 1–5 giây/giao dịch
-python -m src.ingestion.producer --sink kafka
-
-# Hoặc phát lại nhanh toàn bộ file rồi xử lý một lần:
-python -m src.ingestion.producer --sink kafka --min-interval 0 --max-interval 0
-powershell -ExecutionPolicy Bypass -File scripts\run_spark_stream.ps1 --available-now
-
-# Tổng hợp + xuất CSV (đọc HDFS qua WebHDFS, đẩy kết quả lên /credit_card_analytics/exports)
-python -m src.analytics.aggregate --storage hdfs --publish
-powershell -ExecutionPolicy Bypass -File scripts\run_spark_analytics.ps1   # bản PySpark
-python scripts/reconcile_exports.py                                        # đối soát hai bản + CSV gốc
+powershell -ExecutionPolicy Bypass -File scripts\run_spark_analytics.ps1   # bản PySpark, ghi exports_spark/ trên HDFS
+.\.venv\Scripts\python scripts/reconcile_exports.py                       # đối soát bản pandas, bản PySpark và CSV gốc
 ```
 
-## Dùng Kafka và Hadoop cài trực tiếp trên Windows
-
-Các ví dụ bên dưới dùng ổ `C:`. Nếu cài ở vị trí khác, thay đường dẫn tương ứng trong PowerShell. Với Kafka và Hadoop đã cài và khởi tạo dữ liệu, có thể bỏ qua các lệnh Docker. Mở một PowerShell cho Kafka, dùng đúng file cấu hình broker đã khởi tạo.
-
-```powershell
-& 'C:\kafka\bin\windows\kafka-server-start.bat' 'C:\kafka\config\kraft\server.properties'
-```
-
-Mở PowerShell tại gốc repository, chọn môi trường Python ở trên rồi đặt biến phù hợp với máy. Chạy script HDFS nếu NameNode hoặc DataNode chưa chạy.
-
-```powershell
-$env:SPARK_HOME = 'C:\spark-3.5.9-bin-hadoop3'
-$env:SPARK_JAVA_HOME = 'C:\Java\jdk-1.8'
-$env:HADOOP_HOME = 'C:\Hadoop'
-$env:HADOOP_JAVA_HOME = 'C:\Java\jdk-1.8'
-.\scripts\start_hdfs.ps1
-```
-
-Dùng Kafka CLI cài sẵn để tạo một topic kiểm thử mới. Chạy producer và job Spark từ ứng dụng Python của dự án.
-
-```powershell
-$run = Get-Date -Format yyyyMMddHHmmss
-$topic = "credit-card-spark359-$run"
-$out = "hdfs://localhost:9000/credit_card_analytics/spark359_$run"
-& 'C:\kafka\bin\windows\kafka-topics.bat' --bootstrap-server localhost:9092 --create --topic $topic --partitions 1 --replication-factor 1
-python -m src.ingestion.producer --sink kafka --topic $topic --max-records 25
-.\scripts\run_spark_stream.ps1 --topic $topic --available-now --output-root $out --metrics-out "data/exports/spark359_$run.jsonl"
-```
-
-Kafka broker chạy ở `localhost:9092` theo cấu hình mẫu. Nếu cổng mở nhưng kết nối timeout, kiểm tra hai tham số `listeners` và `advertised.listeners`. Spark cần connector riêng trong JVM dù đã có broker cài trên máy. Job thử dùng JAR từ cache Ivy hoặc thư mục `SPARK_KAFKA_JARS_DIR` nếu đủ bộ theo `KAFKA_JAR_NAMES`, rồi dùng Maven khi không có bộ phù hợp.
-
-## Airflow (Docker)
-
-```powershell
-$env:HDFS_USER = $env:USERNAME     # bắt buộc khi STORAGE_BACKEND=hdfs: user sở hữu thư mục HDFS
-docker compose --profile airflow run --rm airflow bash -c "airflow db migrate && airflow dags test credit_card_daily_analytics 2026-11-27"
-```
-
-## Sinh lại báo cáo / slide
-
-Xem `scripts/report/README.md` (`python scripts/build_report_assets.py`, rồi `node build_report.js` / `node build_slides.js`).
-
-## Kiểm thử
-
-```powershell
-python -c "import pyspark; print(pyspark.__version__, pyspark.__file__)"
-python -m pytest tests/integration/test_spark_parity.py -q -ra
-python -m pytest tests -q -ra       # bài Kafka/WebHDFS tự bỏ qua nếu dịch vụ chưa chạy
-```
-
-## Lỗi đã gặp và cách xử lý
+## Lỗi thường gặp và cách xử lý
 
 | Hiện tượng | Nguyên nhân | Cách xử lý |
 |---|---|---|
-| `Python worker failed to connect back` / "Python was not found" | Spark gọi alias `python` của Windows Store | Đặt `PYSPARK_PYTHON` = đường dẫn python thật (đã làm trong `env.ps1`, conftest, job) |
-| `CAST_INVALID_INPUT` khi có dữ liệu lỗi | Phép ép kiểu nhận chuỗi sai khi ANSI bật | Dùng `try_cast` trong Spark SQL và kiểm tra định dạng tiền trước khi đổi kiểu |
-| Thiếu `distutils` khi gọi `toPandas()` | Đường chuyển đổi của PySpark 3.5.9 dùng mô-đun này, còn Python 3.12 đã bỏ nó | Job lấy các dòng đã tổng hợp bằng `collect()` rồi dùng pandas để xuất bản CSV local |
-| WebHDFS rất chậm (~21 giây/lần đọc) | Redirect DataNode dùng hostname `MAY.mshome.net`, phân giải DNS chậm | `storage.webhdfs_datanode_host: 127.0.0.1` |
-| Mỗi request WebHDFS chậm ~2 giây | `localhost` → Python thử IPv6 `::1` trước | Dùng `127.0.0.1` trong `webhdfs_url` |
-| `Failed to delete ... spark-*\userFiles...` khi tắt Spark | Windows khóa file jar tạm | Vô hại, có thể xóa thư mục tạm thủ công |
+| `check_env.ps1` báo `PySpark 4.2.0, dự án cần 3.5.9` | venv cài theo `requirements.txt` cũ | `.\.venv\Scripts\python -m pip install -r requirements.txt` |
+| Spark: `Python worker exited unexpectedly` / `Connection reset` | Biến `PYSPARK_PYTHON` toàn máy (do bài lab đặt) trỏ tới Python khác venv | Đã xử lý: code ghi đè `PYSPARK_PYTHON` bằng Python đang chạy |
+| Spark: `'JavaPackage' object is not callable` | `SPARK_HOME` trỏ tới bản Spark khác phiên bản PySpark | Đã xử lý: script và code bỏ `SPARK_HOME`, dùng jar đi kèm PySpark |
+| `hdfs_setup` lỗi ngay sau khi bật HDFS | NameNode còn ở safe mode | Đã xử lý: `start_hdfs.ps1` chờ `-safemode wait` |
+| Kafka tự tắt sau vài phút, log ghi `all log dirs ... have failed` | Windows không cho đổi tên file segment khi Kafka xóa/nén log | Đã xử lý: `start_kafka_local.ps1` chạy với `log.retention.ms=-1` và `log.cleaner.enable=false` |
+| Producer: `Unable to bootstrap from localhost:9092` | Kafka chưa chạy hoặc đã tắt | Chạy lại bước 4, xem cửa sổ "Kafka broker" |
+| DAG `check_inputs` lỗi `Không có file processed/valid` | Chưa chạy bước 5 | Chạy Spark streaming trước, rồi trigger lại DAG |
+| DAG `check_inputs` lỗi `Connection refused` tới `:9870` | HDFS chưa bật, hoặc WSL không gọi được Windows | Bước 3. Nếu vẫn lỗi: thêm `networkingMode=mirrored` vào `%USERPROFILE%\.wslconfig`, `wsl --shutdown`, hoặc `export WIN_HOST=<IP Windows>` |
+| DAG lỗi quyền ghi HDFS | `HDFS_USER` khác user sở hữu thư mục | `export HDFS_USER=<user Windows>` trước khi chạy `start_airflow.sh` |
+| Không thấy DAG trên giao diện Airflow | Chưa chạy `setup_airflow.sh` hoặc DAG import lỗi | Chạy lại `setup_airflow.sh`, xem `airflow dags list-import-errors` |
+| `bash: $'\r': command not found` khi chạy `.sh` | File `.sh` bị đổi sang CRLF | Repo có `.gitattributes` giữ LF; nếu vẫn lỗi: `git rm --cached -r . && git reset --hard` |
+| WebHDFS rất chậm (~21 giây/lần đọc) | Redirect DataNode dùng hostname máy, phân giải DNS chậm | `storage.webhdfs_datanode_host: 127.0.0.1` (đã đặt sẵn) |
+| `Failed to delete ... spark-*\userFiles...` khi tắt Spark | Windows khóa file jar tạm | Vô hại |
+| Thiếu `distutils` khi gọi `toPandas()` | PySpark 3.5.9 trên Python 3.12+ | Dùng Python 3.10/3.11 |
+| `CAST_INVALID_INPUT` khi có dữ liệu lỗi | Phép ép kiểu nhận chuỗi sai khi ANSI bật | Đã dùng `try_cast` và kiểm tra định dạng tiền trước khi đổi kiểu |
 | Ký tự tiếng Việt lỗi trong script `.ps1` | PowerShell 5.1 đọc file không BOM theo ANSI | Lưu `.ps1` dạng UTF-8 có BOM |
+
+## Sinh lại báo cáo / slide
+
+Xem `scripts/report/README.md`.

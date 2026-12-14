@@ -1,14 +1,31 @@
-"""Power BI refresh after the existing daily analytics DAG has published its CSVs."""
+"""Gửi yêu cầu refresh semantic model trên Power BI Service và chờ kết quả của đúng yêu cầu đó.
+
+Được gọi ở task cuối của DAG `credit_card_daily_analytics`, sau khi CSV đã xuất lên HDFS.
+Nếu chưa đặt đủ 5 biến POWERBI_* thì DAG bỏ qua task này (skipped), không báo lỗi.
+
+    python -m src.analytics.powerbi_refresh       # thử riêng phần API
+
+Biến môi trường: POWERBI_TENANT_ID, POWERBI_CLIENT_ID, POWERBI_CLIENT_SECRET,
+POWERBI_WORKSPACE_ID, POWERBI_DATASET_ID (xem powerbi/README.md).
+"""
+from __future__ import annotations
 
 import os
 import time
-from datetime import datetime, timedelta
 from uuid import UUID
 
 import requests
 
+REQUIRED_ENV = ("POWERBI_TENANT_ID", "POWERBI_CLIENT_ID", "POWERBI_CLIENT_SECRET",
+                "POWERBI_WORKSPACE_ID", "POWERBI_DATASET_ID")
 
-def refresh_powerbi():
+
+def missing_settings() -> list[str]:
+    """Các biến POWERBI_* còn thiếu. Danh sách rỗng nghĩa là đã cấu hình đủ."""
+    return [k for k in REQUIRED_ENV if not os.environ.get(k)]
+
+
+def refresh_powerbi() -> dict:
     tenant = UUID(os.environ["POWERBI_TENANT_ID"])
     workspace = UUID(os.environ["POWERBI_WORKSPACE_ID"])
     dataset = UUID(os.environ["POWERBI_DATASET_ID"])
@@ -56,38 +73,8 @@ def refresh_powerbi():
         raise TimeoutError(f"Power BI refresh {request_id} did not finish within 45 minutes.")
 
 
-# Airflow is imported by the scheduler. The REST client can also run on its own for deployment checks.
 if __name__ == "__main__":
+    missing = missing_settings()
+    if missing:
+        raise SystemExit("Thiếu biến môi trường: " + ", ".join(missing))
     print(refresh_powerbi())
-else:
-    from airflow import DAG
-    from airflow.operators.python import PythonOperator
-    from airflow.sensors.external_task import ExternalTaskSensor
-
-    with DAG(
-        dag_id="credit_card_powerbi_daily",
-        description="Refresh the Power BI semantic model after the daily HDFS export",
-        start_date=datetime(2026, 11, 1),
-        schedule="@daily",
-        catchup=False,
-        max_active_runs=1,
-        tags=["credit-card", "powerbi"],
-    ) as dag:
-        wait_for_exports = ExternalTaskSensor(
-            task_id="wait_for_daily_exports",
-            external_dag_id="credit_card_daily_analytics",
-            external_task_id="mark_powerbi_refresh",
-            failed_states=["failed", "upstream_failed"],
-            skipped_states=["skipped"],
-            check_existence=True,
-            mode="reschedule",
-            poke_interval=60,
-            timeout=6 * 60 * 60,
-        )
-        refresh_model = PythonOperator(
-            task_id="refresh_semantic_model",
-            python_callable=refresh_powerbi,
-            execution_timeout=timedelta(minutes=50),
-            retries=0,
-        )
-        wait_for_exports >> refresh_model

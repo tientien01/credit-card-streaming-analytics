@@ -1,0 +1,14 @@
+{
+  "runs": [
+    "manual__cc_20261214T142221Z_1",
+    "manual__cc_20261214T142240Z_2"
+  ],
+  "dag_states": [
+    "success",
+    "success"
+  ],
+  "files_compared": 11,
+  "identical": true,
+  "differences": [],
+  "conclusion": "Chạy lại cho kết quả giống hệt: không đếm trùng."
+}

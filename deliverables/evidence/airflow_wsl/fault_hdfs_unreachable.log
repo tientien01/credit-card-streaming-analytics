@@ -1,0 +1,138 @@
+2026-12-14T14:23:14.467425Z [warning  ] Could not import graphviz. Rendering graph to the graphical format will not be possible. 
+You might need to install the graphviz package and necessary system packages.
+Run `pip install graphviz` to attempt to install it. [py.warnings] category=UserWarning filename=/home/vongoctien/airflow_env/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py lineno=57
+2026-12-14T14:23:14.697528Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:344
+2026-12-14T14:23:14.701272Z [warning  ] DAG bundle example_dags is no longer found in config and has been disabled [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:451
+2026-12-14T14:23:14.705100Z [info     ] Deleted import errors for bundle example_dags which is no longer configured [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:453
+2026-12-14T14:23:14.705770Z [warning  ] DAG bundle apache-airflow-providers-common-sql-example-dags is no longer found in config and has been disabled [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:451
+2026-12-14T14:23:14.706415Z [info     ] Deleted import errors for bundle apache-airflow-providers-common-sql-example-dags which is no longer configured [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:453
+2026-12-14T14:23:14.706688Z [warning  ] DAG bundle apache-airflow-providers-standard-example-dags is no longer found in config and has been disabled [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:451
+2026-12-14T14:23:14.707227Z [info     ] Deleted import errors for bundle apache-airflow-providers-standard-example-dags which is no longer configured [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:453
+2026-12-14T14:23:14.708774Z [info     ] Filling up the DagBag from /home/vongoctien/airflow/dags [airflow.dag_processing.dagbag.BundleDagBag] loc=dagbag.py:583
+2026-12-14T14:23:14.755681Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+2026-12-14T14:23:14.770990Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=DagRunInfo(run_after=DateTime(2026, 12, 13, 17, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 12, 13, 17, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 12, 13, 17, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None) loc=dag.py:491 next_info=DagRunInfo(run_after=DateTime(2026, 12, 14, 17, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 12, 14, 17, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 12, 14, 17, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-12-14T14:23:14.771444Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun='2026-12-14 17:00:00+00:00' next_dagrun_create_after='2026-12-14 17:00:00+00:00' next_dagrun_data_interval_end='2026-12-14 17:00:00+00:00' next_dagrun_data_interval_start='2026-12-14 17:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-12-14T14:23:15.092291Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:344
+2026-12-14T14:23:15.093825Z [warning  ] DAG bundle example_dags is no longer found in config and has been disabled [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:451
+2026-12-14T14:23:15.094344Z [info     ] Deleted import errors for bundle example_dags which is no longer configured [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:453
+2026-12-14T14:23:15.094612Z [warning  ] DAG bundle apache-airflow-providers-common-sql-example-dags is no longer found in config and has been disabled [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:451
+2026-12-14T14:23:15.094949Z [info     ] Deleted import errors for bundle apache-airflow-providers-common-sql-example-dags which is no longer configured [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:453
+2026-12-14T14:23:15.095230Z [warning  ] DAG bundle apache-airflow-providers-standard-example-dags is no longer found in config and has been disabled [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:451
+2026-12-14T14:23:15.095556Z [info     ] Deleted import errors for bundle apache-airflow-providers-standard-example-dags which is no longer configured [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:453
+2026-12-14T14:23:15.097065Z [info     ] Filling up the DagBag from /home/vongoctien/airflow/dags [airflow.dag_processing.dagbag.BundleDagBag] loc=dagbag.py:583
+2026-12-14T14:23:15.114715Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:247
+2026-12-14T14:23:15.120452Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=DagRunInfo(run_after=DateTime(2026, 12, 13, 17, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 12, 13, 17, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 12, 13, 17, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None) loc=dag.py:491 next_info=DagRunInfo(run_after=DateTime(2026, 12, 14, 17, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 12, 14, 17, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 12, 14, 17, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-12-14T14:23:15.120912Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:887 next_dagrun='2026-12-14 17:00:00+00:00' next_dagrun_create_after='2026-12-14 17:00:00+00:00' next_dagrun_data_interval_end='2026-12-14 17:00:00+00:00' next_dagrun_data_interval_start='2026-12-14 17:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-12-14T14:23:15.132770Z [info     ] creating dag run               [airflow.serialization.definitions.dag] loc=dag.py:655 logical_date=DateTime(2026, 12, 14, 14, 23, 14, 697234, tzinfo=Timezone('UTC')) partition_key=None run_after=DateTime(2026, 12, 14, 14, 23, 15, 91695, tzinfo=Timezone('UTC')) run_id=manual__2026-12-14T14:23:15.091695+00:00
+2026-12-14T14:23:15.141279Z [info     ] Created dag run.               [airflow.models.dagrun] dagrun=<DagRun credit_card_daily_analytics @ 2026-12-14 14:23:14.697234+00:00: manual__2026-12-14T14:23:15.091695+00:00, state:running, queued_at: None. run_type: manual> loc=dagrun.py:3104
+2026-12-14T14:23:15.185105Z [info     ] [DAG TEST] starting task_id=check_inputs map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1540
+2026-12-14T14:23:15.185758Z [info     ] [DAG TEST] running task <TaskInstance: credit_card_daily_analytics.check_inputs manual__2026-12-14T14:23:15.091695+00:00 [TaskInstanceState.SCHEDULED] ti_id=01a274ef-b0c8-7437-a788-5c085ed7b1ae> [airflow.sdk.definitions.dag] loc=dag.py:1543
+2026-12-14T14:23:20.636660Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a274ef-b27e-7a8d-bd00-19b2e535901e hostname=DESKTOP-PSUMH2L.localdomain loc=task_instances.py:270 previous_state=queued ti_id=01a274ef-b0c8-7437-a788-5c085ed7b1ae
+2026-12-14T14:23:20.638939Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a274ef-b27e-7a8d-bd00-19b2e535901e loc=task_instances.py:307 rows_affected=1 ti_id=01a274ef-b0c8-7437-a788-5c085ed7b1ae
+2026-12-14T14:23:20.690539Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a274ef-c66c-7547-b8f8-98d516fc7bac field_count=3 loc=task_instances.py:1375 ti_id=01a274ef-b0c8-7437-a788-5c085ed7b1ae
+2026-12-14T14:23:20.704211Z [info     ] ::endgroup::                   [task] loc=task_runner.py:2400
+2026-12-14T14:23:20.789442Z [error    ] Task failed with exception     [task] loc=task_runner.py:1770
+Traceback (most recent call last):
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 499, in _make_request
+    conn.request(
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/urllib3/connection.py", line 567, in request
+    self.endheaders()
+  File "/home/vongoctien/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1333, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/home/vongoctien/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1093, in _send_output
+    self.send(msg)
+  File "/home/vongoctien/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1037, in send
+    self.connect()
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/urllib3/connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/urllib3/connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='127.0.0.2', port=9870): Failed to establish a new connection: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.2', port=9870): Max retries exceeded with url: /webhdfs/v1/credit_card_analytics/processed/valid?op=LISTSTATUS&user.name=Lenovo (Caused by NewConnectionError("HTTPConnection(host='127.0.0.2', port=9870): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/airflow/sdk/execution_time/task_runner.py", line 1673, in _run_task_and_map_outcome
+    result = _execute_task(context=context, ti=ti, log=log)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/airflow/sdk/execution_time/tracing.py", line 57, in wrapper
+    return f(*inner_args, **inner_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/airflow/sdk/execution_time/task_runner.py", line 2402, in _execute_task
+    result = _run_execute_callable(context, execute, task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/airflow/sdk/execution_time/tracing.py", line 57, in wrapper
+    return f(*inner_args, **inner_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/airflow/sdk/execution_time/task_runner.py", line 2360, in _run_execute_callable
+    result = ctx.run(execute, context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/airflow/sdk/bases/operator.py", line 467, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/airflow/providers/standard/operators/python.py", line 231, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/airflow/providers/standard/operators/python.py", line 254, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/airflow/sdk/execution_time/callback_runner.py", line 97, in run
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow/dags/credit_card_daily.py", line 53, in check_inputs
+    files = st.list_files(cfg["storage"]["layout"]["valid"], ".csv")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Study/HCMUS/2026-2027_HK1/XLDLTT/TH/TH9-10/credit-card-streaming-analytics/src/storage/adapters.py", line 131, in list_files
+    r = self.s.get(url, params=q, timeout=self.timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vongoctien/airflow_env/lib/python3.12/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.2', port=9870): Max retries exceeded with url: /webhdfs/v1/credit_card_analytics/processed/valid?op=LISTSTATUS&user.name=Lenovo (Caused by NewConnectionError("HTTPConnection(host='127.0.0.2', port=9870): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-12-14T14:23:20.807471Z [info     ] ::group::Post Execute          [task] loc=task_runner.py:1771
+2026-12-14T14:23:20.810035Z [info     ] ::endgroup::                   [task] loc=task_runner.py:2547
+2026-12-14T14:23:20.823730Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a274ef-c6ea-79bb-ba63-67e2b276ca3e loc=task_instances.py:722 new_state=failed rows_affected=1 ti_id=01a274ef-b0c8-7437-a788-5c085ed7b1ae
+2026-12-14T14:23:20.870913Z [info     ] [DAG TEST] end task task_id=check_inputs map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1613
+2026-12-14T14:23:20.891226Z [warning  ] No tasks to run. unrunnable tasks: {<TaskInstance: credit_card_daily_analytics.mark_powerbi_refresh manual__2026-12-14T14:23:15.091695+00:00 [None] ti_id=01a274ef-b0cb-7775-8611-90275c3dd502>, <TaskInstance: credit_card_daily_analytics.verify_exports manual__2026-12-14T14:23:15.091695+00:00 [None] ti_id=01a274ef-b0ca-76f7-b37b-91faa8e38b9f>, <TaskInstance: credit_card_daily_analytics.refresh_powerbi manual__2026-12-14T14:23:15.091695+00:00 [None] ti_id=01a274ef-b0cc-79b1-851a-813bd75e54ed>} [airflow.sdk.definitions.dag] loc=dag.py:1462
+2026-12-14T14:23:21.902958Z [warning  ] No tasks to run. unrunnable tasks: {<TaskInstance: credit_card_daily_analytics.refresh_powerbi manual__2026-12-14T14:23:15.091695+00:00 [None] ti_id=01a274ef-b0cc-79b1-851a-813bd75e54ed>} [airflow.sdk.definitions.dag] loc=dag.py:1462
+2026-12-14T14:23:22.905654Z [info     ] Marking run <DagRun credit_card_daily_analytics @ 2026-12-14 14:23:14.697234+00:00: manual__2026-12-14T14:23:15.091695+00:00, state:running, queued_at: None. run_type: manual> failed [airflow.models.dagrun.DagRun] loc=dagrun.py:1350
+2026-12-14T14:23:22.906433Z [info     ] DagRun Finished: dag_id=credit_card_daily_analytics, logical_date=2026-12-14 14:23:14.697234+00:00, run_id=manual__2026-12-14T14:23:15.091695+00:00, run_start_date=2026-12-14 14:23:15.131760+00:00, run_end_date=2026-12-14 14:23:22.906164+00:00, run_duration=7.774404, state=failed, run_type=manual, data_interval_start=2026-12-14 14:23:14.697234+00:00, data_interval_end=2026-12-14 14:23:14.697234+00:00, [airflow.models.dagrun.DagRun] loc=dagrun.py:1449
+DagRun failed

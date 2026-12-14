@@ -15,7 +15,7 @@ Mô-đun cung cấp báo cáo để xem tổng giá trị VNĐ và số lượng
 | [CreditCardAnalytics.pbip](../../powerbi/CreditCardAnalytics.pbip) | Điểm mở báo cáo trong Power BI Desktop. |
 | [Định nghĩa báo cáo PBIR](../../powerbi/CreditCardAnalytics.Report/definition/report.json) | Bố cục, điều hướng, theme, bộ lọc và visual của năm trang. |
 | [Mô hình Import](../../powerbi/CreditCardAnalytics.SemanticModel/model.bim) | Power Query đọc WebHDFS, bảng Lịch, quan hệ, phân cấp thời gian và các measure DAX. |
-| [DAG refresh Power BI](../../powerbi/credit_card_powerbi_daily.py) và [cấu hình Compose](../../powerbi/compose.refresh.yml) | Chờ DAG xuất CSV thành công đúng kỳ, gửi yêu cầu refresh lên Power BI Service và theo dõi trạng thái của đúng yêu cầu. |
+| [Refresh Power BI](../../src/analytics/powerbi_refresh.py) (task `refresh_powerbi` của DAG chính) | Sau khi DAG xuất CSV thành công, gửi yêu cầu refresh lên Power BI Service và theo dõi trạng thái của đúng yêu cầu. |
 | [Hướng dẫn tích hợp và demo](../../powerbi/README.md) | Tham số WebHDFS, gateway, cấu hình Airflow và các bước nghiệm thu. |
 
 ## 2. Công việc đã triển khai
@@ -23,7 +23,7 @@ Mô-đun cung cấp báo cáo để xem tổng giá trị VNĐ và số lượng
 1. **Nguồn và mô hình dữ liệu.** Kết nối Power Query với WebHDFS để đọc `transactions_valid.csv`, `transactions_fraud.csv` và thời điểm xuất từ `kpi_summary.csv`. Chuẩn hóa kiểu ngày, giờ, số tiền và mã. Tạo bảng Lịch liên tục từ ngày giao dịch đầu đến ngày cuối trong nguồn. Bảng Lịch liên kết với fact theo ngày và hỗ trợ drill-down về tháng và ngày.
 2. **Quy tắc tính chỉ số.** Định nghĩa DAX cho số giao dịch thành công, tổng giá trị VNĐ, số vụ/tỷ lệ fraud, giao dịch lớn, trung bình giao dịch mỗi ngày, ngưỡng bất thường và so sánh người dùng. Tiền VNĐ dùng giá trị đã quy đổi trong CSV. Số âm giữ nguyên dấu để tổng khớp thống kê của nhóm. [Data contract](../../contracts/DATA_CONTRACT.md)
 3. **Giao diện báo cáo.** Đặt **Tổng quan** làm trang mặc định với KPI và Top 10 theo hai tiêu chí. Gộp thống kê theo năm, tháng, ngày vào **Phân tích giao dịch** bằng phân cấp thời gian và ma trận. Bổ sung **Rủi ro & vận hành**, **Phân tích fraud** và trang drill-through **Chi tiết merchant**. Dùng theme chung, hàng điều hướng nhất quán và bộ lọc khoảng ngày đồng bộ. Chi tiết merchant có bảng mã merchant và ngày đầu/cuối, KPI và bảng giao dịch.
-4. **Tích hợp Airflow.** Tạo DAG `credit_card_powerbi_daily` có lịch `@daily`. DAG chờ task `mark_powerbi_refresh` của `credit_card_daily_analytics` hoàn tất ở cùng logical date, sau đó gọi API và kiểm tra lịch sử đến khi đúng request có trạng thái `Completed`. Cấu hình triển khai bổ sung nằm trong `powerbi/`. [DAG xuất nguồn](../../airflow/dags/credit_card_daily.py) · [DAG Power BI](../../powerbi/credit_card_powerbi_daily.py)
+4. **Tích hợp Airflow.** Ban đầu là DAG riêng `credit_card_powerbi_daily` chờ task `mark_powerbi_refresh` bằng `ExternalTaskSensor`. Khi chuyển sang Airflow 3.4 trong WSL (14/12/2026), phần refresh được gộp thành task cuối `refresh_powerbi` của DAG `credit_card_daily_analytics`, vì lần trigger tay trên Airflow 3 không có logical date để sensor so khớp. Logic gọi API và kiểm tra lịch sử đến khi đúng request có trạng thái `Completed` giữ nguyên. [DAG](../../airflow/dags/credit_card_daily.py) · [Refresh Power BI](../../src/analytics/powerbi_refresh.py)
 
 ## 3. Kết quả kiểm chứng
 
