@@ -44,22 +44,7 @@ flowchart LR
 
 Chi tiết: [docs/architecture.md](docs/architecture.md). Schema giữa các phân hệ: [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md).
 
-## 3. Đáp ứng yêu cầu đề bài
-
-| Yêu cầu | Cách thực hiện | File chính | Minh chứng |
-|---|---|---|---|
-| 1. Kafka đọc từng dòng CSV, gửi lên topic sau mỗi 1–5 giây ngẫu nhiên | Producer đọc từng dòng, tạo message JSON theo contract, chờ `uniform(1, 5)` giây giữa hai lần gửi | [src/ingestion/producer.py](src/ingestion/producer.py) | 20 message cách nhau 1,85–4,99 giây: `deliverables/evidence/e2e_20261214/producer_sample20.json` |
-| 2. Spark Streaming lọc fraud, biến đổi dữ liệu, quy đổi VNĐ (API + Web Scraping dự phòng) | Structured Streaming đọc topic, parse JSON, tách valid/fraud/rejected, chuẩn hóa ngày `dd/mm/yyyy`, giờ `hh:mm:ss`, quy đổi `amount_vnd` | [src/processing/spark_streaming.py](src/processing/spark_streaming.py), [transform.py](src/processing/transform.py), [fx.py](src/processing/fx.py) | `deliverables/evidence/e2e_20261214/spark359_batches.jsonl`; nhánh dự phòng tỷ giá: [tests/unit/test_fx.py](tests/unit/test_fx.py) |
-| 3. Hadoop lưu dữ liệu sau xử lý | Spark ghi CSV vào `processed/valid`, `processed/fraud`, `processed/rejected` trên HDFS, có checkpoint | [src/storage/](src/storage/) | `deliverables/evidence/hdfs_export_manifest.json` |
-| 4. Power BI đọc CSV từ Hadoop, thống kê số lượng và tổng giá trị theo merchant, ngày, tháng, năm | Tổng hợp thành 11 CSV trên HDFS (`agg_by_merchant`, `agg_by_day`, `agg_by_month`, `agg_by_year`…); Power BI đọc qua WebHDFS | [src/analytics/aggregate.py](src/analytics/aggregate.py), [powerbi/](powerbi/) | Đối soát khớp 100%: `deliverables/evidence/reconciliation.json` |
-| 5. Airflow lập lịch để dữ liệu Power BI được cập nhật mỗi ngày | DAG `credit_card_daily_analytics` chạy 00:00 hằng ngày: kiểm tra đầu vào → tổng hợp, xuất CSV → đối soát → ghi mốc refresh → refresh Power BI Service | [airflow/dags/credit_card_daily.py](airflow/dags/credit_card_daily.py) | `deliverables/evidence/airflow_wsl/` |
-
-**Phân tích thời gian thực (\*):** dashboard có các trang Tổng quan, Phân tích giao dịch, Chi tiết merchant,
-Rủi ro & vận hành và Phân tích fraud. Các trang này trả lời các câu hỏi về khung giờ, thành phố, merchant, fraud,
-giao dịch nối tiếp, giao dịch giá trị lớn, ngày thường/cuối tuần và lỗi theo người dùng.
-Xem [powerbi/README.md](powerbi/README.md).
-
-## 4. Kết quả và hạn chế
+## 3. Kết quả và hạn chế
 
 Lần chạy toàn bộ dataset ngày 14/12/2026, tỷ giá 26.075,64 VNĐ/USD lấy từ API:
 
@@ -83,7 +68,7 @@ Lần chạy toàn bộ dataset ngày 14/12/2026, tỷ giá 26.075,64 VNĐ/USD l
 - Giao dịch có `Errors?` (ví dụ `Insufficient Balance`) vẫn được tính là thành công vì đề chỉ yêu cầu loại fraud; số giao dịch lỗi được đếm riêng ở cột `error_count`.
 - Kafka, HDFS và Spark chạy trên một máy, chưa thử trên cụm nhiều node.
 
-## 5. Chạy nhanh
+## 4. Chạy nhanh
 
 Cần cài sẵn theo các bài lab: Python 3.10/3.11, JDK 17 và JDK 8, Kafka, Hadoop 3.2.x, WSL2 Ubuntu với Airflow 3.x.
 Phiên bản đã kiểm chứng, hướng dẫn đầy đủ và bảng lỗi thường gặp: **[docs/setup.md](docs/setup.md)**.
@@ -113,7 +98,7 @@ Power BI: mở `powerbi/CreditCardAnalytics.pbip`, đặt `WebHdfsHost = http://
 
 Chạy thử không cần Kafka, Spark, HDFS: `.\.venv\Scripts\python scripts/run_local_pipeline.py`.
 
-## 6. Cấu trúc repository
+## 5. Cấu trúc repository
 
 ```text
 credit-card-streaming-analytics/
@@ -143,24 +128,7 @@ credit-card-streaming-analytics/
     └── evidence/                  # Minh chứng chạy thật: log, số liệu từng lần chạy
 ```
 
-## 7. Tài liệu
-
-| Nội dung | Tài liệu |
-|---|---|
-| Cài đặt, chạy từng bước, lỗi thường gặp | [docs/setup.md](docs/setup.md) |
-| Yêu cầu đề bài | [docs/requirements.md](docs/requirements.md) |
-| Kiến trúc | [docs/architecture.md](docs/architecture.md) |
-| Data contract | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) |
-| Kafka | [docs/modules/ingestion.md](docs/modules/ingestion.md), [docs/modules/kafka_tv1_walkthrough.md](docs/modules/kafka_tv1_walkthrough.md) |
-| Spark Streaming, tỷ giá | [docs/modules/processing.md](docs/modules/processing.md), [docs/Quy_Bao_Cao_Spark_Changes.md](docs/Quy_Bao_Cao_Spark_Changes.md) |
-| HDFS, thống kê | [docs/modules/storage_analytics.md](docs/modules/storage_analytics.md) |
-| Airflow | [docs/modules/airflow.md](docs/modules/airflow.md) |
-| Power BI | [powerbi/README.md](powerbi/README.md), [docs/modules/powerbi-user-guide.md](docs/modules/powerbi-user-guide.md), [docs/modules/powerbi-implementation-report.md](docs/modules/powerbi-implementation-report.md) |
-| Báo cáo, slide | [deliverables/report/](deliverables/report/), [deliverables/slides/](deliverables/slides/) |
-| Video demo | Bổ sung sau |
-| Đề bài, bảng phân công, tài liệu thực hành | [Đề bài HD10](https://drive.google.com/file/d/1ipIIyiH6xGhnHYcr4LIxtVtADncDPzfc/view) · [Bảng phân công](https://drive.google.com/file/d/1Qj5ifj9khInX4kaY2d4q5gk7nubOTtLQ/view) · [Tài liệu thực hành](https://drive.google.com/drive/folders/1_uLGcePjXhC79J79B6T2OMa0LDwCw4Sr) |
-
-## 8. Thành viên và phân công
+## 6. Thành viên và phân công
 
 | Thành viên | MSSV | Phân hệ | Phạm vi |
 |---|---|---|---|
@@ -168,8 +136,3 @@ credit-card-streaming-analytics/
 | Phạm Thuý Quy | 23120079 | Spark & tỷ giá (TV2) | Spark Streaming, lọc fraud, chuẩn hóa, tỷ giá API/Web Scraping, quy đổi VNĐ |
 | Trần Minh Trọng | 23120100 | Hadoop & Airflow (TV3) | HDFS, thống kê và xuất CSV, DAG Airflow hằng ngày |
 | Nguyễn Ngọc Như Quỳnh | 23120080 | Power BI & hồ sơ (TV4) | Dashboard, đối soát số liệu, báo cáo, slide, video |
-
-## 9. Quy tắc cộng tác
-
-Xem [CONTRIBUTING.md](CONTRIBUTING.md). Mỗi đầu việc làm trên một nhánh riêng và gộp vào `main` qua Pull Request.
-Không commit `.env`, dataset gốc, checkpoint, log chạy, file đề bài và bảng phân công.
