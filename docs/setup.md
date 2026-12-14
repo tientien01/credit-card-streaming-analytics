@@ -147,6 +147,7 @@ powershell -ExecutionPolicy Bypass -File scripts\run_spark_analytics.ps1   # b�
 | Producer: `Unable to bootstrap from localhost:9092` | Kafka chưa chạy hoặc đã tắt | Chạy lại bước 4, xem cửa sổ "Kafka broker" |
 | DAG `check_inputs` lỗi `Không có file processed/valid` | Chưa chạy bước 5 | Chạy Spark streaming trước, rồi trigger lại DAG |
 | DAG `check_inputs` lỗi `Connection refused` tới `:9870` | HDFS chưa bật, hoặc WSL không gọi được Windows | Bước 3. Nếu vẫn lỗi: thêm `networkingMode=mirrored` vào `%USERPROFILE%\.wslconfig`, `wsl --shutdown`, hoặc `export WIN_HOST=<IP Windows>` |
+| WSL báo `Failed to configure network (networkingMode Mirrored), falling back to networkingMode None` (mã `0x8007054f`), DAG không gọi được HDFS | Dịch vụ mạng ảo của Windows bị kẹt khi WSL khởi động lại | Khởi động lại Windows, bật lại HDFS (bước 3) rồi Airflow (bước 6). Kiểm tra trong WSL: `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9870/` phải ra `200` |
 | DAG lỗi quyền ghi HDFS | `HDFS_USER` khác user sở hữu thư mục | `export HDFS_USER=<user Windows>` trước khi chạy `start_airflow.sh` |
 | Không thấy DAG trên giao diện Airflow | Chưa chạy `setup_airflow.sh` hoặc DAG import lỗi | Chạy lại `setup_airflow.sh`, xem `airflow dags list-import-errors` |
 | `bash: $'\r': command not found` khi chạy `.sh` | File `.sh` bị đổi sang CRLF | Repo có `.gitattributes` giữ LF; nếu vẫn lỗi: `git rm --cached -r . && git reset --hard` |
