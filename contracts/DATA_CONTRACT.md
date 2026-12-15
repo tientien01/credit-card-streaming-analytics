@@ -29,16 +29,27 @@ Header thiếu bất kỳ cột nào ở trên → producer dừng ngay (`Source
 
 ## 3. Spark/Processor → HDFS
 
-Gốc: `hdfs://localhost:9000/credit_card_analytics` (local: `data/lake/run_<id>`). Định dạng CSV UTF-8 có header, mỗi micro-batch ≥1 file `part-*.csv`.
+Gốc HDFS mặc định là `hdfs://localhost:9000/credit_card_analytics` (`HDFS_URI` + `HDFS_ROOT`). Spark Streaming có thể đổi gốc bằng `--output-root`. Khi đổi gốc, trỏ job PySpark analytics vào cùng gốc bằng `--root` hoặc cấu hình chung. Job analytics Python dùng `WEBHDFS_URL` và `HDFS_ROOT` để đọc cùng dữ liệu qua WebHDFS với `--storage hdfs`. Layout local dùng cùng các thư mục con dưới `data/lake`. Script `run_local_pipeline.py` tạo gốc riêng `data/lake/run_<id>` cho mỗi lần chạy local.
 
 | Đường dẫn | Nội dung |
 |---|---|
 | `processed/valid/` | Giao dịch hợp lệ, `is_fraud=false` — nguồn duy nhất cho thống kê giao dịch thành công |
-| `processed/fraud/` | Giao dịch `Is Fraud? = Yes` — lưu riêng cho phân tích fraud, **không** tính vào giao dịch thành công |
+| `processed/fraud/` | Giao dịch có `is_fraud=true` sau chuẩn hóa, lưu riêng cho phân tích fraud |
 | `processed/rejected/` | Bản ghi lỗi dữ liệu + `reject_reason` + `raw_json` |
-| `exports/` | CSV tổng hợp cho Power BI (do analytics/Airflow ghi) |
+| `exports/` | CSV cho Power BI được publish bởi analytics/Airflow |
 | `exports_spark/` | Bảng tổng hợp do PySpark analytics ghi (dùng đối soát) |
-| `_checkpoints/spark_stream/` | Checkpoint Structured Streaming |
+| `_checkpoints/spark_stream/` | Vị trí mặc định của checkpoint Spark Structured Streaming dưới gốc đầu ra |
+
+### Định dạng CSV bàn giao
+
+- `processed/*/part-*.csv` dùng UTF-8 không BOM, dấu phẩy làm dấu phân cách, dấu chấm thập phân và header trong từng file. Thứ tự cột theo `PROCESSED_COLUMNS` hoặc `REJECTED_COLUMNS` trong [schema.py](../src/common/schema.py). Boolean ghi `true`/`false`, giá trị null hoặc chuỗi rỗng ghi thành ô trống. Trường chứa dấu nháy kép dùng hai dấu nháy kép để escape.
+- Spark ghi nối tiếp (append) một file `part-*.csv` cho mỗi nhóm có dữ liệu trong từng micro-batch. TV3 đọc các file dữ liệu trong thư mục tương ứng. CSV xuất cho Power BI dùng UTF-8 có BOM theo mục 4.
+
+### Checkpoint Spark Structured Streaming
+
+- Mặc định là `<output-root>/_checkpoints/spark_stream`. Dùng `--checkpoint <đường-dẫn>` để ghi đè. Job Spark hiện lấy đường dẫn từ CLI hoặc gốc đầu ra, còn khóa `processing.spark_checkpoint_dir` trong YAML chưa được job sử dụng.
+- Để chạy tiếp, giữ nguyên broker, topic, gốc đầu ra và checkpoint. Spark khôi phục tiến độ từ checkpoint và chỉ dùng `--starting-offsets` (mặc định `earliest`) khi khởi tạo query với checkpoint mới. Khi đổi nguồn Kafka hoặc chủ động phát lại dữ liệu từ đầu, dùng checkpoint mới cùng gốc đầu ra riêng.
+- `foreachBatch` ghi CSV theo cơ chế at-least-once. Nếu Spark chạy lại một batch đã ghi file nhưng chưa commit checkpoint, CSV có thể có dòng trùng. Analytics khử trùng theo `txn_id` trước khi tổng hợp giao dịch hợp lệ. Spark chạy với `failOnDataLoss=false`, nên có thể tiếp tục khi một số offset cũ đã mất trên broker.
 
 ### Schema `processed/valid` và `processed/fraud`
 
@@ -65,8 +76,6 @@ Gốc: `hdfs://localhost:9000/credit_card_analytics` (local: `data/lake/run_<id>
 | fx_rate_at | string | Thời điểm lấy tỷ giá (UTC) |
 | amount_vnd | long | `round(amount_usd × fx_rate)` |
 | processed_at | string | Thời điểm xử lý micro-batch (UTC) |
-
-Boolean ghi dạng `true`/`false` ở cả Spark và bản Python.
 
 ### Quy tắc loại bản ghi lỗi (`processed/rejected`)
 
@@ -110,6 +119,6 @@ Ràng buộc đối soát (tự kiểm tra mỗi lần chạy): tổng `txn_coun
 ## 6. Việc cần nhóm xác nhận
 
 - [ ] TV1+TV2: schema message, key, chính sách at-least-once.
-- [ ] TV2+TV3: đường dẫn HDFS, định dạng CSV (hay Parquet), checkpoint.
+- [x] TV2+TV3: đã đối chiếu với code hiện tại và chốt layout HDFS, CSV và checkpoint Spark theo mục 3.
 - [ ] TV3+TV4: danh sách file/cột cho Power BI, KPI, cơ chế refresh.
 - [ ] Cả nhóm: quyết định nghiệp vụ ở mục 5.
