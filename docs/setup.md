@@ -91,7 +91,7 @@ bash scripts/airflow_wsl/setup_airflow.sh    # chạy MỘT LẦN: cài pandas v
 bash scripts/airflow_wsl/start_airflow.sh    # giữ terminal này mở; giao diện http://localhost:8080
 ```
 
-Đăng nhập bằng tài khoản Airflow 3 in ra trong log lúc khởi động. Bật DAG `credit_card_daily_analytics`, bấm **Trigger**.
+Mở giao diện Airflow tại `http://localhost:8080` và đăng nhập bằng tài khoản Airflow 3 in ra trong log lúc khởi động. Bật DAG `credit_card_daily_analytics`, bấm **Trigger**.
 Hoặc trigger bằng lệnh ở một terminal WSL khác:
 
 ```bash

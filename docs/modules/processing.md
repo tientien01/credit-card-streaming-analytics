@@ -28,6 +28,7 @@ Script `demo_realtime.ps1` khởi động demo với Kafka trong Docker. Với K
 
 Phần xử lý giao dịch đã chuyển từ **Spark/PySpark 4.2.0 sang 3.5.9** trên nhánh `spark` ngày 10/12/2026. Khi khởi động job streaming, mã kiểm tra cả phiên bản PySpark và phiên bản Spark trong JVM. [Phiên bản dependency](../../requirements.txt) · [Cấu hình Java](../../scripts/env.ps1) · [Biến môi trường mẫu](../../.env.example)
 
+- Script lấy `JAVA_HOME` của phiên PowerShell làm mặc định khi chưa đặt `SPARK_JAVA_HOME`.
 - Connector Kafka là `org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.9`. Job dùng bộ JAR khớp phiên bản từ cache Ivy hoặc thư mục `SPARK_KAFKA_JARS_DIR`. Khi thiếu bộ JAR, Spark lấy từ Maven. [Job streaming](../../src/processing/spark_streaming.py)
 - Khi tạo bản sao CSV local, job tổng hợp PySpark chuyển các dòng đã tổng hợp sang pandas bằng `collect()` và `DataFrame.from_records()`. Thay đổi này xử lý lỗi thiếu `distutils` của đường `toPandas()` trong môi trường Python 3.12 dùng để kiểm thử đợt chuyển phiên bản. [Job tổng hợp](../../src/analytics/spark_aggregate.py)
 - Test xác nhận PySpark và Spark trong JVM đều là 3.5.9, rồi so sánh kết quả chuẩn hóa Spark với Python khi bật ANSI mode. Các ca gồm số dạng `0.0`, JSON hỏng, đối tượng rỗng và CSV giữ nguyên `raw_json`. [Test Spark](../../tests/integration/test_spark_parity.py) · [Cấu hình kiểm thử](../../tests/conftest.py)
