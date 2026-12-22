@@ -16,4 +16,4 @@ Thống kê trả về: số message, thời gian, tổng/min/max khoảng ngh�
 
 Kiểm thử: `tests/unit/test_ingestion.py`, `tests/integration/test_services.py::test_kafka_produce_consume`.
 
-Giải thích chi tiết theo flow (khởi động Kafka, producer, phía đọc Spark, kiểm thử): [kafka_tv1_walkthrough.md](kafka_tv1_walkthrough.md).
+Xem [các bước bật Kafka](../setup.md#4-bật-kafka) để chạy thử hoặc [walkthrough Kafka](kafka_tv1_walkthrough.md) để đọc luồng code từ producer tới Spark, xem minh chứng kiểm thử và chuẩn bị vấn đáp.

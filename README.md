@@ -70,33 +70,11 @@ Lần chạy toàn bộ dataset ngày 14/12/2026, tỷ giá 26.075,64 VNĐ/USD l
 
 ## 4. Chạy nhanh
 
-Cần cài sẵn theo các bài lab: Python 3.10/3.11, JDK 17 và JDK 8, Kafka, Hadoop 3.2.x, WSL2 Ubuntu với Airflow 3.x.
-Phiên bản đã kiểm chứng, hướng dẫn đầy đủ và bảng lỗi thường gặp: **[docs/setup.md](docs/setup.md)**.
+1. Làm theo [hướng dẫn cài đặt Windows + WSL](docs/setup.md) để tạo môi trường Python, tải dữ liệu và kiểm tra môi trường.
+2. Trong PowerShell, lần lượt [bật HDFS](docs/setup.md#3-bật-hdfs), [bật Kafka](docs/setup.md#4-bật-kafka) và [chạy Spark Streaming cùng producer](docs/setup.md#5-phát-giao-dịch-và-xử-lý-bằng-spark-streaming).
+3. Trong WSL, [chạy Airflow và xuất CSV](docs/setup.md#6-airflow-trong-wsl-tổng-hợp-và-xuất-csv-mỗi-ngày). Sau đó [mở Power BI Desktop và nạp dữ liệu](docs/setup.md#7-power-bi).
 
-PowerShell, tại thư mục gốc repo:
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-curl.exe -L -o data/raw/User0_credit_card_transactions.csv "https://drive.google.com/uc?export=download&id=1H568_bffz3xeoKr91ubaQEl6cbhJ7xxQ"
-powershell -ExecutionPolicy Bypass -File scripts\check_env.ps1        # kiểm tra môi trường, chỉ cách sửa
-powershell -ExecutionPolicy Bypass -File scripts\start_hdfs.ps1
-powershell -ExecutionPolicy Bypass -File scripts\start_kafka_local.ps1
-powershell -ExecutionPolicy Bypass -File scripts\run_spark_stream.ps1 --trigger-sec 10   # cửa sổ 1
-.\.venv\Scripts\python -m src.ingestion.producer --sink kafka                        # cửa sổ 2
-```
-
-Terminal WSL, tại thư mục repo:
-
-```bash
-bash scripts/airflow_wsl/setup_airflow.sh    # chạy một lần
-bash scripts/airflow_wsl/start_airflow.sh    # giao diện http://localhost:8080
-bash scripts/airflow_wsl/trigger_dag.sh      # terminal khác: trigger DAG thủ công
-```
-
-Power BI: mở `powerbi/CreditCardAnalytics.pbip`, đặt `WebHdfsHost = http://127.0.0.1:9870` và `WebHdfsUser`, rồi **Refresh**.
-
-Chạy thử không cần Kafka, Spark, HDFS: `.\.venv\Scripts\python scripts/run_local_pipeline.py`.
+Để chạy thử khi chưa có Kafka, Spark và HDFS, xem [chế độ local](docs/setup.md#chạy-nhanh-chế-độ-local-không-cần-kafkasparkhdfs). Nếu dùng container, xem [phương án Docker](docs/setup.md#phương-án-phụ-bằng-docker).
 
 ## 5. Cấu trúc repository
 

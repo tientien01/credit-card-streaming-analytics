@@ -37,13 +37,7 @@ loại mọi giao dịch fraud lọt vào tập hợp lệ, rồi **ghi đè** 1
 
 ## Chạy
 
-Các bước đầy đủ ở [docs/setup.md](../setup.md) mục 6. Tóm tắt, trong terminal WSL tại thư mục repo:
-
-```bash
-bash scripts/airflow_wsl/setup_airflow.sh    # một lần
-bash scripts/airflow_wsl/start_airflow.sh    # giữ mở; UI http://localhost:8080
-bash scripts/airflow_wsl/trigger_dag.sh 2    # terminal khác: trigger 2 lần + so sánh kết quả
-```
+Xem [các bước cài và chạy Airflow trong WSL](../setup.md#6-airflow-trong-wsl-tổng-hợp-và-xuất-csv-mỗi-ngày), gồm cách trigger hai lần để so sánh kết quả.
 
 | Script | Việc làm |
 |---|---|

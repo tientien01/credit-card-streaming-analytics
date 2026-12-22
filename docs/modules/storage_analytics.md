@@ -23,3 +23,5 @@ python -m src.storage.hdfs_setup      # tạo processed/{valid,fraud,rejected}, 
 | `python scripts/reconcile_exports.py` | So từng dòng hai bản và so với CSV gốc → `deliverables/evidence/reconciliation.json` |
 
 Mỗi lần chạy `aggregate` tự đối soát: tổng mọi bảng `agg_*` = tổng tập valid; sai lệch → thoát với lỗi.
+
+Xem [cách chạy tổng hợp bằng PySpark và đối soát](../setup.md#tổng-hợp-bằng-pyspark-và-đối-soát) hoặc [cách chạy tự động qua Airflow](airflow.md).

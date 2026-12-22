@@ -21,12 +21,12 @@ flowchart LR
 
 ## Ranh giới module
 
-- `src/ingestion/`: đọc CSV, tạo message, phát Kafka/JSONL với khoảng nghỉ cấu hình được.
-- `src/processing/`: kiểm tra, chuẩn hóa, tách valid/fraud/rejected, quy đổi VND (Spark và bản Python tương đương).
-- `src/storage/`: adapter Local/HDFS (WebHDFS), tạo layout HDFS.
-- `src/analytics/`: tổng hợp, xuất CSV Power BI, đối soát.
-- `airflow/dags/`: lập lịch hằng ngày.
-- `powerbi/`: báo cáo PBIP, mô hình đọc CSV qua WebHDFS và DAG refresh Power BI. [Tổng quan mô-đun](modules/powerbi.md)
+- `src/ingestion/`: đọc CSV, tạo message, phát Kafka/JSONL với khoảng nghỉ cấu hình được. [Ingestion](modules/ingestion.md)
+- `src/processing/`: kiểm tra, chuẩn hóa, tách valid/fraud/rejected, quy đổi VND (Spark và bản Python tương đương). [Processing](modules/processing.md)
+- `src/storage/`: adapter Local/HDFS (WebHDFS), tạo layout HDFS. [Storage](modules/storage_analytics.md#storage)
+- `src/analytics/`: tổng hợp, xuất CSV Power BI, đối soát. [Analytics](modules/storage_analytics.md#analytics)
+- `airflow/dags/`: lập lịch hằng ngày và gọi refresh Power BI Service sau khi xuất CSV. [Airflow](modules/airflow.md)
+- `powerbi/`: báo cáo PBIP và mô hình đọc CSV qua WebHDFS. [Power BI](modules/powerbi.md)
 
 ## Data contract
 

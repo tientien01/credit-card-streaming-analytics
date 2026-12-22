@@ -154,7 +154,7 @@ powershell -ExecutionPolicy Bypass -File scripts\run_spark_analytics.ps1   # b�
 | WSL báo `cmd.exe: cannot execute binary file: Exec format error`, `env.sh` in `HDFS_USER=` (rỗng) | WSL mất interop với Windows (hay gặp sau khi đổi chế độ mạng) nên không lấy được `%USERNAME%` | `export HDFS_USER=<user Windows>` trước khi chạy `start_airflow.sh` / `trigger_dag.sh` |
 | DAG lỗi quyền ghi HDFS | `HDFS_USER` khác user sở hữu thư mục | `export HDFS_USER=<user Windows>` trước khi chạy `start_airflow.sh` |
 | Không thấy DAG trên giao diện Airflow | Chưa chạy `setup_airflow.sh` hoặc DAG import lỗi | Chạy lại `setup_airflow.sh`, xem `airflow dags list-import-errors` |
-| `bash: $'\r': command not found` khi chạy `.sh` | File `.sh` bị đổi sang CRLF | Repo có `.gitattributes` giữ LF; nếu vẫn lỗi: `git rm --cached -r . && git reset --hard` |
+| `bash: $'\r': command not found` khi chạy `.sh` | File `.sh` bị đổi sang CRLF | Repo có `.gitattributes` giữ LF. Kiểm tra bằng `git ls-files --eol -- '*.sh'`. Nếu file báo `w/crlf`, mở riêng file bị lỗi trong trình soạn thảo và lưu lại với xuống dòng LF. |
 | WebHDFS rất chậm (~21 giây/lần đọc) | Redirect DataNode dùng hostname máy, phân giải DNS chậm | `storage.webhdfs_datanode_host: 127.0.0.1` (đã đặt sẵn) |
 | `Failed to delete ... spark-*\userFiles...` khi tắt Spark | Windows khóa file jar tạm | Vô hại |
 | Thiếu `distutils` khi gọi `toPandas()` | PySpark 3.5.9 trên Python 3.12+ | Dùng Python 3.10/3.11 |
@@ -163,4 +163,4 @@ powershell -ExecutionPolicy Bypass -File scripts\run_spark_analytics.ps1   # b�
 
 ## Sinh lại báo cáo / slide
 
-Xem `scripts/report/README.md`.
+Xem [hướng dẫn sinh báo cáo và slide](../scripts/report/README.md).

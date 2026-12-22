@@ -13,6 +13,8 @@ Hai chỉ số chính chỉ dùng giao dịch trong `transactions_valid.csv`. Ti
 
 ## Điều hướng và phân tích
 
+Xem [hướng dẫn sử dụng và kịch bản demo](../docs/modules/powerbi-user-guide.md) để thao tác trực tiếp trên báo cáo.
+
 - **Tổng quan** hiển thị tổng giao dịch thành công, tổng VNĐ, fraud đã loại, xu hướng theo tháng và Top 10 merchant. **Xếp hạng theo** đổi giữa tổng VNĐ và số giao dịch. Mặc định dùng tổng VNĐ. Merchant trùng chỉ số được phân thứ tự theo mã merchant để bảng xếp hạng vẫn có tối đa 10 mục.
 - **Phân tích giao dịch** có bộ lọc Merchant, hai biểu đồ dùng phân cấp **Năm → Tháng → Ngày**, ma trận Merchant theo kỳ và bảng thành phố/bang. Bật chế độ drill-down ở đầu biểu đồ, chọn một năm, sau đó chọn tháng để xem từng ngày. Trong ma trận có thể mở cấp chi tiết theo từng merchant.
 - **Chi tiết merchant** nhận bộ lọc khi chọn một thanh trong Top 10 hoặc một dòng merchant trong ma trận, rồi bấm **Xem chi tiết merchant**. Cũng có thể bấm chuột phải vào điểm dữ liệu và chọn **Drillthrough → Chi tiết merchant**. Kiểm tra tiêu đề merchant và khoảng ngày ở trang đích, sau đó dùng **Quay lại**. Trong chế độ chỉnh sửa Power BI Desktop, giữ **Ctrl** khi bấm nút điều hướng.
@@ -39,6 +41,8 @@ Hai chỉ số chính chỉ dùng giao dịch trong `transactions_valid.csv`. Ti
 Tham khảo [định dạng dự án Power BI](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report), [Web.Contents](https://learn.microsoft.com/en-us/powerquery-m/web-contents), [API refresh](https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/refresh-dataset-in-group) và [lịch sử refresh](https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/getrefreshhistoryingroup).
 
 ## Đối soát khi demo
+
+Xem [báo cáo triển khai và kiểm chứng](../docs/modules/powerbi-implementation-report.md#3-kết-quả-kiểm-chứng) để chạy lại truy vấn DAX và kiểm thử đối soát CSV.
 
 - Với đúng snapshot trong [manifest HDFS](../deliverables/evidence/airflow_export_manifest.json) và không chọn bộ lọc, kiểm tra KPI **19.936 giao dịch thành công** và **41.826.107.227 VNĐ**. Tổng fraud trong snapshot là **27**.
 - Chọn một merchant và một khoảng ngày nhỏ. Trên **Phân tích giao dịch**, kiểm tra số dòng và tổng `amount_vnd` ở các cấp năm, tháng và ngày với `transactions_valid.csv`. Từ ma trận, drill-through sang **Chi tiết merchant** và xác nhận merchant lẫn khoảng ngày được giữ đúng.
