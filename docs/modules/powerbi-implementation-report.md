@@ -4,7 +4,7 @@
 **Phạm vi** Mô-đun Power BI và tích hợp refresh sau khi xuất CSV  
 **Mốc kiểm chứng** Dữ liệu kiểm tra trên Power BI Desktop ngày 12/12/2026, với thời điểm xuất CSV là **11:29:56 UTC**
 
-[Tổng quan mô-đun](powerbi.md) · [Hướng dẫn sử dụng và đối chiếu câu hỏi trong đề](powerbi-user-guide.md)
+[Tổng quan mô-đun](../../powerbi/README.md#vị-trí-trong-hệ-thống) · [Hướng dẫn sử dụng và đối chiếu câu hỏi trong đề](../../powerbi/README.md#trang-nào-trả-lời-câu-hỏi-nào)
 
 ## 1. Mục tiêu và sản phẩm
 
@@ -75,7 +75,7 @@ $env:POWERBI_TEST_PORT = '65196'
 python -m pytest tests/integration/test_powerbi_exports.py -q -rs
 ```
 
-Khi có cổng, test gửi truy vấn DAX chỉ đọc để đối chiếu KPI và từng nhóm merchant × năm, tháng, ngày với CSV. Kiểm tra bố cục, nhãn và thao tác bấm trên visual thực hiện trong Desktop theo [hướng dẫn demo](powerbi-user-guide.md#4-kịch-bản-demo-ngắn).
+Khi có cổng, test gửi truy vấn DAX chỉ đọc để đối chiếu KPI và từng nhóm merchant × năm, tháng, ngày với CSV. Kiểm tra bố cục, nhãn và thao tác bấm trên visual thực hiện trong Desktop theo [hướng dẫn demo](../../powerbi/README.md#kịch-bản-demo-ngắn).
 
 ## 4. Đáp ứng đề và phạm vi nghiệm thu
 
@@ -86,4 +86,4 @@ Khi có cổng, test gửi truy vấn DAX chỉ đọc để đối chiếu KPI 
 | **Airflow cập nhật Power BI hằng ngày** | Đã có DAG tích hợp và đã mô phỏng phản hồi API thành công/thất bại. **Chưa nghiệm thu refresh thật trên Power BI Service.** Cần workspace, gateway khi dùng HDFS nội bộ, quyền gọi API và một lần chạy có trạng thái `Completed` để chốt. |
 | **Phân tích mở rộng (*)** | Có dữ liệu và visual cho giờ, merchant, thành phố, fraud, giao dịch lớn, chuỗi giao dịch và ngày thường/cuối tuần. Dữ liệu có một người dùng, nên chưa sử dụng được để so sánh giữa nhiều người. Phân tích quan hệ với dân số hoặc đặc điểm địa lý cần ghép thêm nguồn phù hợp. |
 
-Các kết quả fraud giúp chọn điểm cần xem lại, chẳng hạn so khung giờ nhiều vụ với khung giờ có tỷ lệ cao rồi xem mẫu số trước khi mở rộng điều tra. Nên kiểm tra tín hiệu trên những kỳ hoặc mẫu người dùng khác trước khi đề xuất quy tắc chặn giao dịch. [Bản đồ câu hỏi trong đề](powerbi-user-guide.md#3-trang-nào-trả-lời-câu-hỏi-nào)
+Các kết quả fraud giúp chọn điểm cần xem lại, chẳng hạn so khung giờ nhiều vụ với khung giờ có tỷ lệ cao rồi xem mẫu số trước khi mở rộng điều tra. Nên kiểm tra tín hiệu trên những kỳ hoặc mẫu người dùng khác trước khi đề xuất quy tắc chặn giao dịch. [Bản đồ câu hỏi trong đề](../../powerbi/README.md#trang-nào-trả-lời-câu-hỏi-nào)
