@@ -40,7 +40,7 @@ Phần xử lý giao dịch đã chuyển từ **Spark/PySpark 4.2.0 sang 3.5.9*
 | Đối soát bảng tổng hợp | Bốn bảng theo merchant, ngày, tháng và năm khớp giữa pandas và PySpark về khóa, số lượng và số tiền. Với tỷ giá cố định **25.812,618974 VND/USD**, tổng giá trị tập hợp lệ là **1.620.374,41 USD** và **41.826.107.227 VND**. |
 | Demo trực tiếp ngày 10/12/2026 | Producer phát **25** giao dịch với khoảng nghỉ thực đo từ **1,031 đến 4,987 giây**. Spark ghi 25 dòng hợp lệ, chạy lại cho 0 dòng mới, rồi ghi đúng 1 dòng sau khi phát giao dịch thứ 26. Kiểm tra HDFS xác nhận **26 dòng với 26 `txn_id` khác nhau**. |
 
-Môi trường của đợt kiểm thử là Windows với **Spark/PySpark 3.5.9**, **Scala 2.12**, **Java 8u504**, **Python 3.12.10**, **Kafka 3.8.1** và **Hadoop 3.2.4**. Lượt demo dùng tỷ giá API thực tế. Lượt đối soát toàn bộ CSV dùng tỷ giá cố định để kết quả có thể lặp lại. Xem phiên bản dùng cho quy trình hiện tại trong [hướng dẫn cài đặt](../setup.md).
+Môi trường của đợt kiểm thử là Windows với **Spark/PySpark 3.5.9**, **Scala 2.12**, **Java 8u504**, **Python 3.12.10**, **Kafka 3.8.1** và **Hadoop 3.2.4**. Lượt demo dùng tỷ giá API thực tế. Lượt đối soát toàn bộ CSV dùng tỷ giá cố định để kết quả có thể lặp lại. Tỷ giá 25.812,618974 là giá API lấy ngày 27/11/2026 ([manifest](../../deliverables/evidence/hdfs_export_manifest.json)), sau đó được giữ cố định. Các con số trong mục này thuộc đợt chuyển phiên bản ngày 10/12/2026. Bản cài hiện tại dùng Kafka 4.3.1, và lần chạy pytest đầy đủ sau đó có 43 bài đạt ([log](../../deliverables/evidence/pytest_report.txt)). Xem phiên bản dùng cho quy trình hiện tại trong [hướng dẫn cài đặt](../setup.md).
 
 Để kiểm tra lại phiên bản và chạy test Spark, dùng các lệnh sau ở thư mục gốc repo, trong môi trường Python của dự án.
 
