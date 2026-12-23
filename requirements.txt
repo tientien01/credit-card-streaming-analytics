@@ -5,5 +5,3 @@ requests==2.32.4
 kafka-python==3.0.8
 pyspark==3.5.9        # dùng cùng bản Spark 3.5.9 (Scala 2.12) cho streaming và analytics
 pytest==9.1.1
-# Chỉ dùng để sinh báo cáo/slide (scripts/build_report_assets.py):
-matplotlib==3.10.8

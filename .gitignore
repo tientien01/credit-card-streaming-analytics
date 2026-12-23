@@ -37,8 +37,11 @@ Thumbs.db
 # Large deliverables
 *.mp4
 
-# Report build
-scripts/report/node_modules/
+# Báo cáo và slide nộp riêng, không để trong repo
+/Bao_cao_*.docx
+deliverables/report/
+deliverables/slides/
+node_modules/
 
 # Tài liệu đề bài / phân công của nhóm: không commit
 *.xlsm

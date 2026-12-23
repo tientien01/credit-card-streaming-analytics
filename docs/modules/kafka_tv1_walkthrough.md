@@ -73,7 +73,6 @@ Phần TV1 chịu trách nhiệm là **từ file CSV tới topic Kafka**, cộng
 | K03: Producer | `src/ingestion/csv_reader.py`, `src/ingestion/producer.py` |
 | K04: Kiểm thử Kafka → Spark | `scripts/kafka_sample_test.py` 🆕, `tests/unit/test_ingestion.py`, `tests/integration/test_services.py` (sửa 🆕) |
 | K05–K06: Tích hợp, demo | `scripts/run_full_stack.ps1`, `scripts/demo_realtime.ps1` (vẫn gọi Docker, xem mục 8) |
-| Báo cáo | `scripts/report/build_kafka_report.js` 🆕 → `deliverables/report/Bao_cao_Kafka_TV1_Vo_Ngoc_Tien.docx` 🆕 |
 | Minh chứng | `deliverables/evidence/kafka_local/*` 🆕 |
 
 ---
@@ -463,12 +462,6 @@ Header + 20 dòng đầu của file gốc, giữ nguyên định dạng. Có 3 t
 | `producer_full_replay.json` | producer, topic `cc-full-replay` | 19.963 message, 0 lỗi |
 | `full_replay_offsets.txt` | `kafka-get-offsets.bat` | `cc-full-replay:0:19963` |
 | `topics_list.txt` | `kafka-topics.bat --list` | Danh sách topic |
-
-### 7.16 `scripts/report/build_kafka_report.js` 🆕
-- **Input:** các file minh chứng ở trên, cùng `spark_*_batches.jsonl`, `kafka_producer_realtime.json`, `reconciliation.json` (27/11) và `assets/architecture.png`.
-- **Output:** `deliverables/report/Bao_cao_Kafka_TV1_Vo_Ngoc_Tien.docx`.
-- **Cơ chế:** đọc số liệu trực tiếp từ JSON (không gõ tay), dựng DOCX bằng thư viện `docx` (npm), cùng phong cách với `build_report.js` của nhóm. Chạy lại kiểm thử rồi build lại là báo cáo tự cập nhật số liệu.
-- Lệnh: `cd scripts/report; npm install; node build_kafka_report.js ../..`, rồi `render_docx.ps1` để Word cập nhật mục lục.
 
 ---
 

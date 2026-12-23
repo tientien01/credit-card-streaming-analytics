@@ -161,6 +161,3 @@ powershell -ExecutionPolicy Bypass -File scripts\run_spark_analytics.ps1   # b�
 | `CAST_INVALID_INPUT` khi có dữ liệu lỗi | Phép ép kiểu nhận chuỗi sai khi ANSI bật | Đã dùng `try_cast` và kiểm tra định dạng tiền trước khi đổi kiểu |
 | Ký tự tiếng Việt lỗi trong script `.ps1` | PowerShell 5.1 đọc file không BOM theo ANSI | Lưu `.ps1` dạng UTF-8 có BOM |
 
-## Sinh lại báo cáo / slide
-
-Xem [hướng dẫn sinh báo cáo và slide](../scripts/report/README.md).

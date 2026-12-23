@@ -1,6 +1,0 @@
-{
-  "name": "cc-report-build",
-  "private": true,
-  "description": "Sinh báo cáo DOCX và slide PPTX từ deliverables/report/assets/facts.json",
-  "dependencies": { "docx": "9.5.1", "pptxgenjs": "3.12.0" }
-}
