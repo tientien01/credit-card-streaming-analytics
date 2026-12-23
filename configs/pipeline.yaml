@@ -3,7 +3,6 @@
 
 dataset:
   csv_path: data/raw/User0_credit_card_transactions.csv
-  encoding: utf-8
 
 producer:
   # Khoảng nghỉ ngẫu nhiên (giây) giữa hai giao dịch: uniform(min, max). Đề bài: 1–5 giây.
@@ -16,8 +15,6 @@ producer:
 kafka:
   bootstrap_servers: localhost:9092
   topic: credit-card-transactions
-  partitions: 1
-  replication_factor: 1
   consumer_group: cc-local-processor
 
 fx:
@@ -51,7 +48,6 @@ storage:
 processing:
   batch_size: 500            # local processor: số message mỗi micro-batch
   spark_trigger_sec: 10
-  spark_checkpoint_dir: checkpoints/spark_stream
 
 exports:
   local_dir: data/exports

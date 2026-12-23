@@ -380,7 +380,7 @@ Chỗ cần quan tâm:
 
 ### 7.1 `configs/pipeline.yaml`
 - **Mục đích:** cấu hình chung cho toàn pipeline.
-- **Phần của TV1:** `dataset.csv_path`; `producer.min_interval_sec`/`max_interval_sec` (1.0/5.0), `random_seed`, `max_records`, `start_row`; `kafka.bootstrap_servers` (`localhost:9092`), `topic`, `partitions`, `replication_factor`.
+- **Phần của TV1:** `dataset.csv_path`; `producer.min_interval_sec`/`max_interval_sec` (1.0/5.0), `random_seed`, `max_records`, `start_row`; `kafka.bootstrap_servers` (`localhost:9092`), `topic`. Số partition và replication factor của topic do `scripts/start_kafka_local.ps1` quyết định (1 và 1).
 - **Cần quan tâm:** không ghi mật khẩu hay khóa vào đây. Muốn thay đổi trên một máy thì dùng `.env`.
 
 ### 7.2 `.env.example` → `.env`
