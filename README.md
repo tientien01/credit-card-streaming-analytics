@@ -96,13 +96,10 @@ credit-card-streaming-analytics/
 ├── powerbi/                       # Project Power BI (PBIP): báo cáo và mô hình dữ liệu
 ├── scripts/
 │   ├── *.ps1                      # Bật HDFS, Kafka, chạy Spark, kiểm tra môi trường (Windows)
-│   ├── airflow_wsl/               # Cài đặt, khởi động, trigger Airflow (WSL)
-│   └── report/                    # Sinh báo cáo, slide
+│   └── airflow_wsl/               # Cài đặt, khởi động, trigger Airflow (WSL)
 ├── tests/                         # unit, integration, e2e
 ├── docs/                          # Hướng dẫn cài đặt, kiến trúc, tài liệu từng phân hệ
 └── deliverables/
-    ├── report/                    # Báo cáo
-    ├── slides/                    # Slide thuyết trình
     └── evidence/                  # Minh chứng chạy thật: log, số liệu từng lần chạy
 ```
 
