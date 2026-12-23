@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "50ca24980f5755bf1afd",
   "position": {
     "x": 492,
@@ -52,13 +52,6 @@
                       "Value": "'#1D56AD'"
                     }
                   }
-                }
-              }
-            },
-            "displayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             }

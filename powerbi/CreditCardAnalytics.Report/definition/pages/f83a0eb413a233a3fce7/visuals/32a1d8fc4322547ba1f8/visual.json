@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "32a1d8fc4322547ba1f8",
   "position": {
     "x": 292,
     "y": 87,
-    "width": 330,
-    "height": 112,
     "z": 4000,
+    "height": 112,
+    "width": 330,
     "tabOrder": 4000
   },
   "visual": {
@@ -53,13 +53,6 @@
                       "Value": "'#A6530A'"
                     }
                   }
-                }
-              }
-            },
-            "displayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             }
